@@ -29,80 +29,87 @@
 <body>
 
 <nav id="menu" class="navbar navbar-expand-lg fixed-top custom-navbar">
-    <div class="container-fluid">
-      <div class="row w-100 align-items-center"> <div class="col-6 col-md-3">
-          <a class="navbar-brand" href="{% url 'index' %}">
-            <img src="{% static 'img/logotipo_qq_rosa.png' %}" data-src-normal="{% static 'img/logotipo_qq.png' %}"
-              data-src-rosa="{% static 'img/logotipo_qq_rosa.png' %}" alt="Logo"
-              class="d-inline-block align-text-top navbar-logo">
-          </a>
-        </div>
-
-        <div class="col-6 d-block d-lg-none text-end">
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-        </div>
-
-        <div class="col-12 col-md-6"> <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
-            <ul class="navbar-nav">
-              <li class="nav-item d-flex align-items-center">
-                <a href="{% url 'index' %}" class="nav-link d-flex align-items-center">
-                  <img class="nav-icon" src="{% static 'img/home-icon.png' %}" alt="Inicio"
-                    style="margin-right: 6px;" />
-                  Inicio
-                </a>
-              </li>
-              <li class="nav-item d-flex align-items-center">
-                <a href="{% url 'about' %}" class="nav-link d-flex align-items-center">
-                  <img class="nav-icon" src="{% static 'img/about-icon.png' %}" alt="Sobre Nosotros"
-                    style="margin-right: 6px;" />
-                  Sobre nosotros
-                </a>
-              </li>
-              <li class="nav-item d-flex align-items-center">
-                <a href="{% url 'services' %}" class="nav-link d-flex align-items-center">
-                  <img class="nav-icon" src="{% static 'img/services2-icon.png' %}" alt="Servicios"
-                    style="margin-right: 6px;" />
-                  Servicios
-                </a>
-              </li>
-              <li class="nav-item d-flex align-items-center">
-                <a href="{% url 'contactus' %}" class="nav-link d-flex align-items-center">
-                  <img class="nav-icon" src="{% static 'img/contact-icon.png' %}" alt="Contactanos"
-                    style="margin-right: 6px;" />
-                  Contactanos
-                </a>
-              </li>
-
-              <li class="nav-item d-md-none mt-3">
-                <div class="d-flex justify-content-start align-items-center gap-2 ms-3">
-                  <a href="https://www.facebook.com/people/Quantum-Qwerty/61581353005570/" target="_blank"><img class="navIcons" width="24" height="24" src="https://img.icons8.com/ios-filled/50/facebook--v1.png" alt="facebook" /></a>
-                  <a href="https://www.instagram.com/quantum_qwerty_labs/" target="_blank"><img class="navIcons" width="28" height="28" src="https://img.icons8.com/sf-regular-filled/48/instagram-new.png" alt="instagram" /></a>
-                  <a href="https://github.com/quantumqwrty" target="_blank"><img class="navIcons" width="24" height="24" src="https://img.icons8.com/glyph-neue/64/github.png" alt="github" /></a>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div
-          class="col-6 col-md-3 d-none d-md-flex justify-content-center justify-content-md-end align-items-center gap-2 mt-2 mt-md-0">
-          <a href="https://www.facebook.com/people/Quantum-Qwerty/61581353005570/" target="_blank" class="social-link">
-            <img class="navIcons" width="30" height="30" src="https://img.icons8.com/ios-filled/50/facebook--v1.png" alt="facebook--v1" />
-          </a>
-          <a href="https://www.instagram.com/quantum_qwerty_labs/" target="_blank" class="social-link">
-            <img class="navIcons" width="40" height="40" src="https://img.icons8.com/sf-regular-filled/48/instagram-new.png" alt="instagram-new" />
-          </a>
-          <a href="https://github.com/quantumqwrty" target="_blank" class="social-link">
-            <img class="navIcons" width="30" height="30" src="https://img.icons8.com/glyph-neue/64/github.png" alt="github" />
-          </a>
-        </div>
-
-      </div>
+  <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between">
+    
+    <div class="col-6 col-md-3">
+      <a class="navbar-brand" href="{% url 'index' %}">
+        <img src="{% static 'img/logotipo_qq_rosa.png' %}" data-src-normal="{% static 'img/logotipo_qq.png' %}"
+          data-src-rosa="{% static 'img/logotipo_qq_rosa.png' %}" alt="Logo"
+          class="d-inline-block align-text-top navbar-logo d-none d-md-inline-block">
+      </a>
+      <a class="navbar-brand" href="{% url 'index' %}">
+        <img src="{% static 'img/logo_qq_rosa.png' %}" data-src-normal="{% static 'img/logo_qq.png' %}"
+          data-src-rosa="{% static 'img/logo_qq_rosa.png' %}" alt="Logo"
+          class="d-inline-block align-text-top d-inline-block d-md-none nav-responsive-logo">
+      </a>
     </div>
-  </nav>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse flex-grow-1" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-flex flex-column flex-lg-row align-items-lg-center">
+        <li class="nav-item d-flex align-items-center">
+          <a href="{% url 'index' %}" class="nav-link d-flex align-items-center">
+            <img class="nav-icon" src="{% static 'img/home-icon.png' %}" alt="Inicio"
+              style="margin-right: 6px;" />
+            Inicio
+          </a>
+        </li>
+        <li class="nav-item d-flex align-items-center">
+          <a href="{% url 'about' %}" class="nav-link d-flex align-items-center">
+            <img class="nav-icon" src="{% static 'img/about-icon.png' %}" alt="Sobre Nosotros"
+              style="margin-right: 6px;" />
+            Sobre nosotros
+          </a>
+        </li>
+        <li class="nav-item d-flex align-items-center">
+          <a href="{% url 'services' %}" class="nav-link d-flex align-items-center">
+            <img class="nav-icon" src="{% static 'img/services2-icon.png' %}" alt="Servicios"
+              style="margin-right: 6px;" />
+            Servicios
+          </a>
+        </li>
+        <li class="nav-item d-flex align-items-center">
+          <a href="{% url 'contactus' %}" class="nav-link d-flex align-items-center">
+            <img class="nav-icon" src="{% static 'img/contact-icon.png' %}" alt="Contactanos"
+              style="margin-right: 6px;" />
+            Contactanos
+          </a>
+        </li>
+<!-- Redes sociales para móvil -->
+        <li class="nav-item d-lg-none mt-3">
+          <div class="d-flex justify-content-start align-items-center gap-2 ms-3">
+            <a href="https://www.facebook.com/people/Quantum-Qwerty/61581353005570/" target="_blank" class="social-link">
+              <img class="navIcons" width="24" height="24" src="https://img.icons8.com/ios-filled/50/facebook--v1.png" alt="facebook" />
+            </a>
+            <a href="https://www.instagram.com/quantum_qwerty_labs/" target="_blank" class="social-link">
+              <img class="navIcons" width="28" height="28" src="https://img.icons8.com/sf-regular-filled/48/instagram-new.png" alt="instagram" />
+            </a>
+            <a href="https://github.com/quantumqwrty" target="_blank" class="social-link">
+              <img class="navIcons" width="24" height="24" src="https://img.icons8.com/glyph-neue/64/github.png" alt="github" />
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+<!-- redes sociales para escritorio -->
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <a href="https://www.facebook.com/people/Quantum-Qwerty/61581353005570/" target="_blank" class="social-link">
+        <img class="navIcons" width="30" height="30" src="https://img.icons8.com/ios-filled/50/facebook--v1.png" alt="facebook--v1" />
+      </a>
+      <a href="https://www.instagram.com/quantum_qwerty_labs/" target="_blank" class="social-link">
+        <img class="navIcons" width="40" height="40" src="https://img.icons8.com/sf-regular-filled/48/instagram-new.png" alt="instagram-new" />
+      </a>
+      <a href="https://github.com/quantumqwrty" target="_blank" class="social-link">
+        <img class="navIcons" width="30" height="30" src="https://img.icons8.com/glyph-neue/64/github.png" alt="github" />
+      </a>
+    </div>
+
+  </div>
+</nav>
 
   <!-- Serpiente on scroll -->
   <div class="svgscroll">
