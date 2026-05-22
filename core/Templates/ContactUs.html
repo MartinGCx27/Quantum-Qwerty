@@ -1,90 +1,28 @@
 {% extends "starter-page.html" %}
 
 {% load static %}
-
+{% block title %}
+Contáctanos
+{% endblock %}
 {% block head %}
 {{ block.super }}
 <link href="{% static 'css/contact.css' %}" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 {% endblock %}
 
-{% block navbar %}
-<nav id="menu" class="navbar navbar-expand-lg fixed-top custom-navbar">
-  <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between">
-    
+    {% block logo-navbar%}
     <div class="col-6 col-md-3">
       <a class="navbar-brand" href="{% url 'index' %}">
-        <img src="{% static 'img/logotipo_qq.png' %}"
-        data-src-normal="{% static 'img/logotipo_qq.png' %}"
-        data-src-rosa="{% static 'img/logotipo_qq.png' %}"
-        alt="Logo"
-        class="d-inline-block align-text-top navbar-logo">
+        <img src="{% static 'img/logotipo_qq.png' %}" alt="Logo"
+          class="d-inline-block align-text-top navbar-logo d-none d-md-inline-block">
+      </a>
+      <a class="navbar-brand" href="{% url 'index' %}">
+        <img src="{% static 'img/logo_qq.png' %}" alt="Logo"
+          class="d-inline-block align-text-top d-inline-block d-md-none nav-responsive-logo">
       </a>
     </div>
+    {% endblock %}
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse flex-grow-1" id="navbarNavDropdown">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-flex flex-column flex-lg-row align-items-lg-center">
-        <li class="nav-item">
-          <a href="{% url 'index' %}" class="nav-link d-flex align-items-center">
-            <img class="nav-icon" src="{% static 'img/home-icon.png' %}" alt="Inicio" style="margin-right: 6px;" />
-            Inicio
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{% url 'about' %}" class="nav-link d-flex align-items-center">
-            <img class="nav-icon" src="{% static 'img/about-icon.png' %}" alt="Sobre Nosotros" style="margin-right: 6px;" />
-            Sobre nosotros
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{% url 'services' %}" class="nav-link d-flex align-items-center">
-            <img class="nav-icon" src="{% static 'img/services2-icon.png' %}" alt="Servicios" style="margin-right: 6px;" />
-            Servicios
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{% url 'contactus' %}" class="nav-link d-flex align-items-center">
-            <img class="nav-icon" src="{% static 'img/contact-icon.png' %}" alt="Contactanos" style="margin-right: 6px;" />
-            Contactanos
-          </a>
-        </li>
-
-        <li class="nav-item d-lg-none mt-3">
-          <div class="d-flex gap-3 ms-3">
-            <a href="https://www.facebook.com/people/Quantum-Qwerty/61581353005570/" target="_blank" class="social-link">
-                <img class="navIcons" width="24" src="https://img.icons8.com/ios-filled/50/facebook--v1.png" alt="facebook" />
-            </a>
-            <a href="https://www.instagram.com/quantum_qwerty_labs/" target="_blank" class="social-link">
-                <img class="navIcons" width="28" src="https://img.icons8.com/sf-regular-filled/48/instagram-new.png" alt="instagram" />
-            </a>
-            <a href="https://github.com/quantumqwrty" target="_blank" class="social-link">
-                <img class="navIcons" width="24" src="https://img.icons8.com/glyph-neue/64/github.png" alt="github" />
-            </a>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="d-none d-lg-flex align-items-center gap-3">
-      <a href="https://www.facebook.com/people/Quantum-Qwerty/61581353005570/" target="_blank" class="social-link">
-        <img class="navIcons" width="30" src="https://img.icons8.com/ios-filled/50/facebook--v1.png" alt="facebook" />
-      </a>
-      <a href="https://www.instagram.com/quantum_qwerty_labs/" target="_blank" class="social-link">
-        <img class="navIcons" width="40" src="https://img.icons8.com/sf-regular-filled/48/instagram-new.png" alt="instagram" />
-      </a>
-      <a href="https://github.com/quantumqwrty" target="_blank" class="social-link">
-        <img class="navIcons" width="30" src="https://img.icons8.com/glyph-neue/64/github.png" alt="github" />
-      </a>
-    </div>
-
-  </div>
-</nav>
-{% endblock %}
+   
 
 {% block content %}
 
@@ -92,7 +30,7 @@
   <div class="parents">
     <div class="info_contact animate__animated animate__fadeInLeft">
       <img src="{% static 'img/logotipo_qq_rosa.png' %}" alt="" class="LogoContact contact_block">
-
+      
       <div class="InfoBlock">
         <div class="contact_block">
           <h5>
@@ -113,7 +51,7 @@
           </h5>
         </div>
       </div>
-
+      
       <div class="InfoIcons">
         <!-- target="_blank" para abrir en otra pagina rel="noopener noreferrer" Protege contra ataques y oculta información del referer LGS -->
         <a href="https://www.facebook.com/people/Quantum-Qwerty/61581353005570/" target="_blank" rel="noopener noreferrer">
@@ -127,59 +65,59 @@
         </a>
       </div>
     </div>
-
+    
     <div class="form_contact animate__animated animate__fadeIn">
       <h1>Contáctanos</h1>
       <form method="post" novalidate>
         {% csrf_token %}
         <div id="alert-container">
           {% if messages %}
-            {% for message in messages %}
-            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" role="alert">
-              {{ message }}
-            </div>
-            {% endfor %}
+          {% for message in messages %}
+          <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" role="alert">
+            {{ message }}
+          </div>
+          {% endfor %}
           {% endif %}
         </div>
-
+        
         <div class="row">
           <div class="col user-box">
             {{ form.name_contact }}
             <label for="nombre">Ingresa tu Nombre</label>
             <div id="name_contact-error-message" class="error-message"></div>
           </div>
-
+          
           <div class="col user-box">
             {{ form.lastname_contact }}
             <label for="apellido">Ingresa tu Apellido</label>
             <div id="lastname_contact-error-message" class="error-message"></div>
           </div>
-
+          
           <div class="mb-3 user-box">
             {{ form.email_contact }}
             <label for="email">Ingresa tu Email:</label>
             <div id="email_contact-error-message" class="error-message"></div>
           </div>
-
+          
           <div class="mb-3 user-box phone">
             {{ form.phone_contact }}
             <label for="phone">Ingresa tu Teléfono:</label>
             <div id="phone-count-message" class="phone-count"></div>
             <div id="phone_contact-error-message" class="error-message"></div>
           </div>
-
+          
           <div class="mb-3 user-box">
             {{ form.comments_contact }}
             <label for="mensaje">Mensaje</label>
             <div id="comments_contact-error-message" class="error-message"></div>
           </div>
         </div>
-
+        
         <div class="col-md-12 recaptcha-wrapper">
           {% comment %} <div class="g-recaptcha" data-sitekey="6LeEdY0rAAAAAGlRbOkXYDrJN5ALueiC3zeMIPRm"></div> {% endcomment %}
           <div class="g-recaptcha" data-sitekey="{{ RECAPTCHA_SITE_KEY }}"></div>
         </div>
-
+        
         <button id="sendBtn" class="noselect" type="submit">
           <span>Enviar</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -204,29 +142,13 @@
 
 <script src="{% static 'js/form.js' %}"></script>
 
-<script>
-    const logo = document.getElementsByClassName('navbar-logo')[0];
-    
-    function updateNavbarIL() {
-        const useColorDark = window.scrollY >= 0;
-        
-        
-        // Cambiar imagen del logo si existe
-        if (logo) {
-            logo.src = useColorDark
-            ? logo.dataset.srcNormal
-            : logo.dataset.srcNormal;
-        }
-    }
-    
-    window.addEventListener('load', updateNavbarIL);
-</script>
+
 
 <script>
-    function filterLetters(input) {
-        // Solo letras y espacios
-        input.value = input.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ ]/g, '');
-    }
+  function filterLetters(input) {
+    // Solo letras y espacios
+    input.value = input.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ ]/g, '');
+  }
 </script>
 
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>

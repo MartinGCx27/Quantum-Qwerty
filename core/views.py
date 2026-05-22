@@ -11,8 +11,7 @@ from django.core.mail import send_mail
 # Create your views here.
 def index(request):
     logos = [
-        {'src': 'img/one-piece.png',
-          'class': ''},
+        {'src': 'img/c_sharp.png','class': ''},
         {'src': 'img/html-5.png', 'class': ''},
         {'src': 'img/css-3.png', 'class': ''},
         {'src': 'img/javascript.png', 'class': ''},
