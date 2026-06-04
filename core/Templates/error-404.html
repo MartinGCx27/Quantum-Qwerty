@@ -71,21 +71,11 @@
 {{ block.super }}
 
 <script src="{% static 'js/404.js' %}"></script>
-
-<script>
-    window.addEventListener("scroll", function () {
-        
-    });
-</script>
-
 <script>
     const logo = document.getElementsByClassName('navbar-logo')[0];
     
     function updateNavbarIL() {
         const useColorDark = window.scrollY >= 0;
-        
-        
-        // Cambiar imagen del logo si existe
         if (logo) {
             logo.src = useColorDark
             ? logo.dataset.srcNormal

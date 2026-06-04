@@ -23,6 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}" />
   <meta name="apple-mobile-web-app-title" content="QuantumQwerty" />
   <link rel="manifest" href="{% static 'img/site.webmanifest' %}" />
+  {% include 'includes/analytics-tag.html' %}
 
 </head>
 
@@ -138,11 +139,11 @@
     </svg>
   </div>
 
-  {% include "home/hyper-jump.html" %}
-  {% include "home/about-us.html" %}
-  {% include 'home/services.html' %}
-  {% include 'home/challenges.html' %}
-  {% include "home/slider.html" %}
+  {% include "includes/home/hyper-jump.html" %}
+  {% include "includes/home/about-us.html" %}
+  {% include 'includes/home/services.html' %}
+  {% include 'includes/home/challenges.html' %}
+  {% include "includes/home/slider.html" %}
   
   
   <footer  class="footer">
@@ -198,8 +199,7 @@
   <!--Seccion de Scripts personalizados -LGS -->
   <script src="{% static 'js/hyper-jump.js' %}"></script>
   <script src="{% static 'js/scroll-snake.js' %}"></script>
-  <script src="{% static 'js/switch-icons.js' %}"></script>
-  <script src="{% static 'js/update-icons-scroll.js' %}"></script>
+ <script type="module" src="{% static 'js/update-icons-scroll.js' %}"></script>
   <script src="{% static 'js/top-botton.js' %}"></script>
   <script src="{% static 'js/slider-pop-center.js' %}"></script>
   <script src="{% static 'js/challenges.js' %}"></script>
