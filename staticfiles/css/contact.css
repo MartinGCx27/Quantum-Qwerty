@@ -1,12 +1,7 @@
-/* Reset general */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+
+
 
 body {
-  font-family: Arial, sans-serif;
   background: linear-gradient(334deg, #E8A9D8, #5A1B84, #022C44);
   background-size: 180% 180%;
   animation: gradient-animation 6s ease infinite;
@@ -373,88 +368,22 @@ button.noselect.loading svg {
 }
 
 /* NAVBAR */
+
 .custom-navbar {
-  background-color: #ffffff;
-  transition: background-color 0.8s ease, color 0.8s ease;
-  z-index: 1000;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  padding: 0.5rem 1rem;
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 4px #0000001a;
 }
 
 .custom-navbar .nav-link,
 .custom-navbar .navbar-brand {
-  color: #000000;
-  font-weight: 500;
-  position: relative;
-  padding: 0.5rem 1rem;
-}
-
-.custom-navbar .nav-link:hover {
-  color: #022C44;
+  color: #000000 !important;
 }
 
 .custom-navbar .nav-link::before {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 0.2rem;
-  bottom: 0;
-  left: 0;
-  background-color: #000000;
-  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 1rem;
+  background-color: #000000 !important;
 }
 
-.custom-navbar .nav-link:hover::before {
-  width: 100%;
-}
 
-.custom-navbar .d-md-flex img {
-  transition: transform 0.3s ease;
-}
-
-.custom-navbar .d-md-flex img:hover {
-  transform: scale(1.1);
-}
-
-.navIcons {
-  transition: transform 0.3s ease;
-}
-
-.navIcons:hover {
-  transform: scale(1.1);
-}
-
-.nav-icon {
-  height: 20px;
-  width: 20px;
-  object-fit: contain;
-}
-
-.nav-item .nav-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-@media (max-width: 991.98px) {
-  .navbar-logo {
-    display: none;
-  }
-
-  .custom-navbar .navbar-collapse {
-    margin-top: 0.5rem;
-  }
-
-  .custom-navbar .navbar-nav {
-    align-items: flex-start;
-  }
-
-  .custom-navbar .nav-item {
-    margin-bottom: 0.5rem;
-  }
-
-  .custom-navbar .navbar-brand {
-    padding-left: 0;
-  }
+.custom-navbar .nav-link:hover {
+  color: #014276 !important;
 }
