@@ -1,0 +1,48 @@
+{% load static %}
+
+<section id="nos-desafios" class="desafios section">
+
+  <h2>¡Nos encantan los desafíos!</h2>
+
+  <p class="desafios-subtitulo">Siempre estamos en búsqueda de crear soluciones tecnológicas nuevas y originales para más industrias.</p>
+
+  <div class="desafios-grid">
+
+    {% for desafio in desafios %}
+
+    <div class="desafio-item">
+
+      <canvas class="fluid-canvas"></canvas>
+
+      {# data-src es el que usa gooey_challenges.js para la textura WebGL  #}
+      {# crossorigin="anonymous" es necesario para que WebGL pueda leer     #}
+      {# la imagen — el servidor de la imagen DEBE enviar cabeceras CORS    #}
+      <img
+        class="desafio-img"
+        src="{{ desafio.icono_url }}"
+        data-src="{{ desafio.icono_url }}"
+        alt="{{ desafio.titulo }}"
+        crossorigin="anonymous"
+      >
+
+      <div class="overlay">
+        <h3>{{ desafio.titulo }}</h3>
+      </div>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+  <a href="{% url 'about' %}" class="button-know-us button-challenges">
+    <span>¿Quieres saber más de nuestros casos de éxito?</span>
+    <div class="span-wrapper">
+      <span class="s1"></span>
+      <span class="s2"></span>
+      <span class="s3"></span>
+    </div>
+  </a>
+
+</section>
+
