@@ -4,6 +4,7 @@ from django.utils import timezone
 from .forms import FormContact
 from django.http import JsonResponse
 from django.conf import settings
+from django.templatetags.static import static
 import requests
 from django.core.mail import send_mail
 
@@ -29,13 +30,12 @@ def index(request):
         {'src': 'img/wordpress.png', 'class': 'wordpress'}
     ]
     desafios = [
-        {'titulo':'Visión por computadora', 'icono_url':'https://www.santanderopenacademy.com/content/dam/becasmicrosites/01-soa-blog/iStock-1491043474.jpg'},
-        {'titulo':'Educación', 'icono_url':'https://cdn.prod.website-files.com/61e20a03e0607714290543fb/63e3cbaf12de1a263ed4f347_elearning-min.jpg'},
-        {'titulo':'Web shops', 'icono_url':'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQED96nlhFVHcK5YaxM6tUl8gFaTAok0eQNag&s'},
-        {'titulo':'Landing pages', 'icono_url':'https://elysiamstudio.com/wp-content/uploads/2022/11/750-X-400-2x.jpg'},
-        {'titulo':'Dashboards', 'icono_url':'https://t4.ftcdn.net/jpg/02/70/23/67/360_F_270236770_C2sB7zP7AJx0ivHr5KUl2a46yMkqTTAW.jpg'},
-        {'titulo':'Apps', 'icono_url':'https://fiverr-res.cloudinary.com/images/t_main1,q_auto,f_auto/gigs/140599451/original/602e9a52c18a32e25dd3282f05c699cf3ce89f80/create-a-professional-ios-and-android-app.png'},
-        #{'titulo':'Salud', 'icono_url':'/static/icons/salud.svg'},
+        {'titulo': 'Visión por computadora', 'icono_url': static('img/exploring2.png')},
+        {'titulo': 'Educación',              'icono_url': static('img/methodWork1.jpg')},
+        {'titulo': 'Web shops',              'icono_url': static('img/web-c.jpg')},
+        {'titulo': 'Landing pages',          'icono_url': static('img/brand-services.jpg')},
+        {'titulo': 'Dashboards',             'icono_url': static('img/data-services.jpg')},
+        {'titulo': 'Apps',                   'icono_url': static('img/methodWork3.jpg')},
     ]
     
     # pdb.set_trace()
