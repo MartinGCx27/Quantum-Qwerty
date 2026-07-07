@@ -544,7 +544,26 @@ body {
 :root {
   --font: Montserrat;
   --main-clr: #76D7D9; /* color principal para texto, bordes y animaciones #0ebac5*/
-} 
+
+  /* Brand Book 2024 — paleta oficial */
+  --qq-purple: #5A1B84;
+  --qq-purple-rgb: 90, 27, 132;
+  --qq-navy: #014276;
+  --qq-pink: #E8A9D8;
+  --qq-teal: #76D7D9;
+  --qq-neutral: #EAE7E5;
+  --qq-dark-accent: #022C44;
+  --qq-dark-accent-rgb: 2, 44, 68;
+
+  /* Tonos oscuros derivados — usados en el degradé de fondo y como base de secciones oscuras */
+  --qq-navy-dark: #011f30;
+  --qq-purple-dark: #1b1140;
+  --qq-purple-dark-rgb: 27, 17, 64;
+  --qq-purple-deep: #3a1458;
+
+  --qq-gradient-bg: linear-gradient(135deg, var(--qq-navy-dark) 0%, var(--qq-purple-dark) 55%, var(--qq-purple-deep) 100%);
+  --qq-gradient-cta: linear-gradient(90deg, var(--qq-pink), var(--qq-teal));
+}
 
 /* Estilo principal del enlace que funciona como botón */
 .button-know-us {
