@@ -17,7 +17,7 @@
         <!-- LOGO -->
         <div class="col-6 col-md-4">
             <a class="navbar-brand" href="{% url 'index' %}">
-                <img src="{% static 'img/logo_blanco_ok.png' %}"
+                <img src="{% static 'img/logotipo_qq_rosa.png' %}"
                 alt="Logo"
                 class="d-inline-block align-text-top navbar-logo">
             </a>
@@ -69,20 +69,6 @@
 {{ block.super }}
 
 <script src="{% static 'js/404.js' %}"></script>
-<script>
-    const logo = document.getElementsByClassName('navbar-logo')[0];
-    
-    function updateNavbarIL() {
-        const useColorDark = window.scrollY >= 0;
-        if (logo) {
-            logo.src = useColorDark
-            ? logo.dataset.srcNormal
-            : logo.dataset.srcNormal;
-        }
-    }
-    
-    window.addEventListener('load', updateNavbarIL);
-</script>
 
 
 {% endblock %}
