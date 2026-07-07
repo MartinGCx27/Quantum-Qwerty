@@ -1,6 +1,6 @@
   /* Estilos del fondo de la pagina de error 500 -fer */
   body {
-    background: linear-gradient(334deg, #5a1b84, #2d0e42, #014276);
+    background: linear-gradient(334deg, var(--qq-purple), var(--qq-purple-dark), var(--qq-navy));
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: 100% 100%;

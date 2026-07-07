@@ -93,7 +93,7 @@ body {
     margin: 0 0.938rem 0 0.313rem;
     padding: 0.25rem;
     border-radius: 50%;
-    background-color: #eae4f0;
+    background-color: var(--qq-neutral);
 }
 
 .philosophy {
@@ -526,12 +526,11 @@ figure.snip0019:hover figcaption::before {
 /* Seccion connectWithUs -Fer */
 
 .connectWithUs {
-    background: #3B6689;
     text-align: center;
     padding: 5rem 1rem 8rem;
-    color: #eae4f0;
-    background: #5A1B84;
-    
+    color: var(--qq-neutral);
+    background: var(--qq-purple);
+
 }
 
 .connectHead p {
