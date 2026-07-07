@@ -367,23 +367,3 @@ button.noselect.loading svg {
   }
 }
 
-/* NAVBAR */
-
-.custom-navbar {
-  background-color: #ffffff !important;
-  box-shadow: 0 2px 4px #0000001a;
-}
-
-.custom-navbar .nav-link,
-.custom-navbar .navbar-brand {
-  color: #000000 !important;
-}
-
-.custom-navbar .nav-link::before {
-  background-color: #000000 !important;
-}
-
-
-.custom-navbar .nav-link:hover {
-  color: #014276 !important;
-}

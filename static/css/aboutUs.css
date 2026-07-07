@@ -1,5 +1,5 @@
 body {
-    background: linear-gradient(334deg, #022C44, #6b3290, #022C44);
+    background: linear-gradient(334deg, var(--qq-dark-accent), var(--qq-purple), var(--qq-dark-accent));
     background-size: 180% 180%;
     animation: gradient-animationBody 6s ease infinite; 
 }
@@ -25,12 +25,6 @@ body {
     .navbar .navbar-toggler {
         background-color: rgba(234, 228, 240, 0.9);
     }
-}
-
-/* Sección del navbar -Fer */
-.custom-navbar.scrolled {
-    background-color: #ffffff;
-    box-shadow: 0 0.125rem 0.25rem #0000001a;
 }
 
 /* Seccion aboutHeader -Fer*/
@@ -64,7 +58,7 @@ body {
     height: 0.25rem;
     margin-left: auto;
     margin-right: auto;
-    background: linear-gradient(to right, #a78bfa, #f472b6);
+    background: linear-gradient(to right, var(--qq-purple), var(--qq-pink));
 }
 
 /* Sección ourFoundation -Fer */
@@ -171,7 +165,7 @@ body {
     justify-content: center;
     padding: 0.02rem;
     border-radius: 50%;
-    background: linear-gradient(0deg, #6b3290 0%, #5a1b84 33%, #48166a 66%, #2d0e42 100%);
+    background: var(--qq-gradient-bg);
     width: 4.375rem;
     height: 4.375rem;
     margin: 0.3rem auto 1rem;
