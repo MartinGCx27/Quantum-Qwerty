@@ -18,7 +18,7 @@ canvas {
 }
 
 .dg.main .slider-fg {
-  background-color: #0088ff !important;
+  background-color: var(--qq-teal) !important;
 }
 
 .animation-services {
@@ -52,15 +52,15 @@ canvas {
 .title {
   font-size: 4rem;
   font-weight: 900;
-  text-shadow: 0 0 20px #00e5ff;
+  text-shadow: 0 0 20px var(--qq-teal);
   letter-spacing: 3px;
 }
 
 .subtitle {
   font-size: 2.2rem;
   font-weight: 500;
-  color: #00e5ff;
-  text-shadow: 0 0 10px #00e5ff;
+  color: var(--qq-teal);
+  text-shadow: 0 0 10px var(--qq-teal);
   margin-top: 0.5rem;
 }
 
@@ -80,7 +80,7 @@ canvas {
 }
 a {
   text-decoration: none;
-  color:#0088ff;
+  color: var(--qq-teal);
 }
 @media (max-width: 1024px) {
   .title {
@@ -120,11 +120,11 @@ a {
   .title {
     font-size: 1.5rem;
     letter-spacing: 0.5px;
-    text-shadow: 0 0 10px #00e5ff;
+    text-shadow: 0 0 10px var(--qq-teal);
   }
 
   .subtitle {
     font-size: 1rem;
-    text-shadow: 0 0 5px #00e5ff;
+    text-shadow: 0 0 5px var(--qq-teal);
   }
 }

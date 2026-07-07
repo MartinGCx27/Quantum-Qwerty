@@ -54,8 +54,8 @@ body {
 }
 
 body {
-  background: #6B3290;
-  background: linear-gradient(0deg, #6b3290 0%, #5a1b84 33%, #48166a 66%, #2d0e42 100%);
+  background: var(--qq-purple);
+  background: var(--qq-gradient-bg);
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
@@ -229,7 +229,7 @@ body {
   font-weight: bold;
   color: #5A1B84;
   font-family: "Geometr212 BkCn BT", sans-serif;
-  text-shadow: 0 0 10px #00e5ff, 0 0 20px #014276;
+  text-shadow: 0 0 10px var(--qq-teal), 0 0 20px var(--qq-navy);
 }
 
 .overlay-text.qq-text p:nth-of-type(1) {
@@ -247,7 +247,7 @@ body {
 }
 
 .resaltado {
-  color: #00e5ff;
+  color: var(--qq-teal);
   font-weight: bold;
 }
 
@@ -454,7 +454,7 @@ body {
 
 #scrollToTopBtn i {
   font-size: 1.25rem;
-  color: #6B3290;
+  color: var(--qq-purple);
   transition: color 0.4s ease;
 }
 
@@ -464,7 +464,7 @@ body {
 
 /* Estilos de la seccion 'sobre nostros' del home -Fer */
 #about-us {
-  background-color: #6f42c1;
+  background-color: var(--qq-purple);
   padding: 6.25rem 2.5rem;
   min-height: 20vh;
   position: relative;
@@ -819,10 +819,10 @@ img.wordpress {
   align-items: center;
   justify-content: center;
   box-shadow: #76D7D9 0px 0px 50px 0px;
-  background: linear-gradient(328deg, #76d7d9 0%, #2d8285 45%, #200636 66%, #2f0f40 100%);
+  background: var(--qq-gradient-bg);
   color: #EAE7E5 !important;
   overflow: visible;
-  border: 2px solid #0ff;
+  border: 2px solid var(--qq-teal);
   height: 37.5rem !important;
 
 }
@@ -862,7 +862,7 @@ img.wordpress {
   left: 0;
   width: 30px;
   height: 30px;
-  background: linear-gradient(120deg, #76D7D9 35%, #a78bfa 100%);
+  background: linear-gradient(120deg, var(--qq-teal) 35%, var(--qq-purple) 100%);
   border-radius: 50%;
   animation: gooey-move 1.4s infinite cubic-bezier(.77,0,.18,1);
   z-index: 2;
@@ -879,7 +879,7 @@ img.wordpress {
 }
 .gooey .dots span:nth-child(1) {
   left: 15px; animation-delay: 0.2s;
-  background: #a78bfa;
+  background: var(--qq-purple);
 }
 .gooey .dots span:nth-child(2) {
   left: 30px; animation-delay: 0.4s;
@@ -1025,7 +1025,7 @@ body.loaded .loader {
 
 .card-services .services-button,
 .card-services-2 .services-button-2 {
-  background-color: #00d4ff;
+  background: var(--qq-gradient-cta);
   color: #ffffff;
   border: none;
   padding: 0.4rem 1.2rem;
@@ -1037,7 +1037,7 @@ body.loaded .loader {
 
 .card-services .services-button:hover,
 .card-services-2 .services-button-2:hover {
-  background-color: #00bcd4;
+  background: var(--qq-gradient-cta);
   color: #fff;
 }
 
@@ -1045,7 +1045,7 @@ body.loaded .loader {
 
 
 .card-services-2 {
-  background: linear-gradient(318deg, #e8abd9 0%, #edbae0 33%, #76d7d9 68%, #3b6c6d 100%);
+  background: var(--qq-gradient-cta);
   box-shadow: #E8A9D8 0px 0px 50px 0px;
   color: #000000 !important;
 }
@@ -1057,7 +1057,7 @@ body.loaded .loader {
   content: "";
   position: absolute;
   inset: -4px;
-  border: 2px solid #0ff;
+  border: 2px solid var(--qq-teal);
   border-radius: inherit;
   animation: pulseOut 2.5s ease-out infinite;
   opacity: 0;
@@ -1107,8 +1107,8 @@ body.loaded .loader {
   padding: 1.5rem 3rem;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #200636;
-  border: 2px solid #1a5584 !important;
+  color: var(--qq-purple-dark);
+  border: 2px solid var(--qq-navy) !important;
   border-radius: 13px;
   cursor: pointer;
   overflow: hidden;
@@ -1121,7 +1121,7 @@ body.loaded .loader {
 }
 
 .services-button-2 {
-  border: 2px solid #646cff !important;
+  border: 2px solid var(--qq-purple) !important;
 }
 
 .liquid,
@@ -1139,7 +1139,7 @@ body.loaded .loader {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(318deg,#000d18 0%, #014276 50%, #1a5584 100%);
+  background: var(--qq-gradient-bg);
   
   transition: transform 0.5s ease;
   z-index: 1;
@@ -1148,7 +1148,7 @@ body.loaded .loader {
 }
 
 .liquid-2::before {
-  background: linear-gradient(120deg, #646cff 0%, #4ab2e2 100%) !important;
+  background: var(--qq-gradient-cta) !important;
 }
 
 .liquid:hover::before,
