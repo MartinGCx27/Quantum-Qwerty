@@ -86,6 +86,7 @@
     uniform float     uProgress;   // 0 = oculto, 1 = revelado
     uniform vec2      uMouse;      // cursor en UV [0,1]^2
     uniform float     uTime;       // tiempo
+    uniform float     uVelocity;   // 0..1, velocidad del mouse suavizada
 
     varying vec2 vUv;
 
@@ -100,8 +101,14 @@
       float threshold = uProgress * 1.80 - 0.40 + n * 0.42;
       float alpha     = smoothstep(0.0, 0.09, threshold);
 
+      // ── Distorsión líquida: la velocidad del mouse empuja las UV ──────
+      vec2 warp = vec2(
+        snoise(vUv * 3.0 + uTime * 0.20),
+        snoise(vUv * 3.0 + 5.0 + uTime * 0.20)
+      ) * 0.06 * uVelocity;
+
       // ── Muestra la textura en color solo donde alpha > 0 ──────────────
-      vec4 color = texture2D(uTexture, vUv);
+      vec4 color = texture2D(uTexture, vUv + warp);
       gl_FragColor = vec4(color.rgb, color.a * alpha);
     }
   `;
@@ -110,14 +117,16 @@
    *  Clase GooeyItem  —  una instancia por .desafio-item
    * ───────────────────────────────────────────────────────────────────────── */
   function GooeyItem(itemEl) {
-    this.item     = itemEl;
-    this.canvas   = itemEl.querySelector('.fluid-canvas');
-    this.img      = itemEl.querySelector('.desafio-img');
-    this._cssMode = false;
-    this._raf     = null;
-    this._hover   = false;
-    this._time    = 0;
-    this._prog    = 0;   // proxy que GSAP anima
+    this.item      = itemEl;
+    this.canvas    = itemEl.querySelector('.fluid-canvas');
+    this.img       = itemEl.querySelector('.desafio-img');
+    this._cssMode  = false;
+    this._raf      = null;
+    this._hover    = false;
+    this._time     = 0;
+    this._prog     = 0;   // proxy que GSAP anima
+    this._velocity = 0;   // velocidad del mouse suavizada, 0..1
+    this._lastMoveTime = 0;
 
     if (!this.canvas || !this.img) return;
 
@@ -174,6 +183,7 @@
       uProgress: { value: 0.0 },
       uMouse:    { value: new THREE.Vector2(0.5, 0.5) },
       uTime:     { value: 0.0 },
+      uVelocity: { value: 0.0 },
     };
 
     this.material = new THREE.ShaderMaterial({
@@ -245,9 +255,21 @@
   };
 
   GooeyItem.prototype._onMove = function (e) {
-    var rect   = this.item.getBoundingClientRect();
-    var ux     = (e.clientX - rect.left)  / rect.width;
-    var uy     = 1.0 - (e.clientY - rect.top) / rect.height; // flip Y WebGL
+    var rect = this.item.getBoundingClientRect();
+    var ux   = (e.clientX - rect.left)  / rect.width;
+    var uy   = 1.0 - (e.clientY - rect.top) / rect.height; // flip Y WebGL
+
+    var now = performance.now();
+    if (this._lastMoveTime) {
+      var dt    = Math.max(now - this._lastMoveTime, 1);
+      var dx    = ux - this.uniforms.uMouse.value.x;
+      var dy    = uy - this.uniforms.uMouse.value.y;
+      var speed = Math.sqrt(dx * dx + dy * dy) / dt * 1000; // UV units por segundo
+      var target = Math.min(speed * 0.6, 1.0);
+      this._velocity = this._velocity * 0.7 + target * 0.3; // suavizado
+    }
+    this._lastMoveTime = now;
+
     this.uniforms.uMouse.value.set(ux, uy);
   };
 
@@ -280,7 +302,9 @@
     var self = this;
     this._raf = requestAnimationFrame(function () {
       self._time += 0.016;
+      self._velocity *= 0.90; // decae cuando el mouse deja de moverse
       self.uniforms.uTime.value = self._time;
+      self.uniforms.uVelocity.value = self._velocity;
       self.renderer.render(self.scene, self.camera);
 
       // Continúa mientras haya hover O mientras quede progreso visible
