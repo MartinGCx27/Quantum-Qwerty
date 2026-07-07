@@ -75,12 +75,9 @@ export class animationsScroll {
 }
 
 export class NavbarManager {
-  
+
   static initScrollColors(offset) {
     const navbar = document.getElementById("menu");
-    const icons = document.getElementsByClassName('navIcons');
-    const logos = document.querySelectorAll('.navbar-logo, .nav-responsive-logo'); 
-    const responsiveLogo = document.querySelector('.nav-responsive-logo');
 
     function updateNavbarIL() {
         const isScrolled = window.scrollY >= window.innerHeight - offset;
@@ -91,23 +88,8 @@ export class NavbarManager {
                 navbar.classList.remove("scrolled");
             }
         }
-
-        const isResponsive = responsiveLogo && window.getComputedStyle(responsiveLogo).display !== 'none';
-        const iconsUseDark = isResponsive ? !isScrolled : isScrolled;
-        
-        for (let i = 0; i < icons.length; i++) {
-            icons[i].style.filter = iconsUseDark ? 'invert(0)' : 'invert(1)'; 
-        }
-        
-        const logoUseNormal = isScrolled;
-
-        logos.forEach(function(logoElement) {
-            logoElement.src = logoUseNormal
-            ? logoElement.dataset.srcNormal
-            : logoElement.dataset.srcRosa;
-        });
     }
-    
+
     updateNavbarIL();
     window.addEventListener('scroll', updateNavbarIL);
   }
