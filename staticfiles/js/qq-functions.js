@@ -10,13 +10,6 @@ export class animationsScroll {
       return;
     } // Si no se encuentra la sección, muestra una advertencia
     
-    // 2. Obtenemos las animaciones que se van a aplicar (vienen en el objeto 'options')
-    // Este objeto debe tener la forma: 'elemento' : 'animacion' ejemplo: { '.clase': 'fadeInLeft', 'h1': 'fadeInDown'}
-    // const animations = animations;
-    
-    // 3. Definimos qué tan visible debe estar la sección para activar las animaciones
-    // const threshold = threshold;
-    
     // 2. Creamos un objeto para guardar los elementos seleccionados dentro de la sección
     const elements = {};
     
@@ -67,6 +60,7 @@ export class animationsScroll {
     // 7. Indicamos al observador que observe la sección que seleccionamos
     observer.observe(section);
   }
+
   // Método estático para hacer scroll a la segunda sección después de un tiempo -Memix
   static scrollToSecondSection(firstSelector, secondSelector, delay = 3000) {
     const firstSection = document.querySelector(firstSelector);
@@ -77,5 +71,44 @@ export class animationsScroll {
         secondSection.scrollIntoView({ behavior: "smooth" });
       }
     }, delay);
+  }
+}
+
+export class NavbarManager {
+  
+  static initScrollColors(offset) {
+    const navbar = document.getElementById("menu");
+    const icons = document.getElementsByClassName('navIcons');
+    const logos = document.querySelectorAll('.navbar-logo, .nav-responsive-logo'); 
+    const responsiveLogo = document.querySelector('.nav-responsive-logo');
+
+    function updateNavbarIL() {
+        const isScrolled = window.scrollY >= window.innerHeight - offset;
+        if (navbar) {
+            if (isScrolled) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        }
+
+        const isResponsive = responsiveLogo && window.getComputedStyle(responsiveLogo).display !== 'none';
+        const iconsUseDark = isResponsive ? !isScrolled : isScrolled;
+        
+        for (let i = 0; i < icons.length; i++) {
+            icons[i].style.filter = iconsUseDark ? 'invert(0)' : 'invert(1)'; 
+        }
+        
+        const logoUseNormal = isScrolled;
+
+        logos.forEach(function(logoElement) {
+            logoElement.src = logoUseNormal
+            ? logoElement.dataset.srcNormal
+            : logoElement.dataset.srcRosa;
+        });
+    }
+    
+    updateNavbarIL();
+    window.addEventListener('scroll', updateNavbarIL);
   }
 }

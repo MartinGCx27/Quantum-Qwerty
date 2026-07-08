@@ -81,6 +81,10 @@ body {
   margin-left: 1.375rem;
   margin-bottom: 0.125rem;
 }
+.nav-responsive-logo {
+  height: 3.5rem;
+  width: auto;
+}
 
 @media (max-width: 48rem) {
   .navbar-logo {
@@ -127,6 +131,13 @@ body {
   display: inline-block;
 }
 
+.navIcons {
+  transition: transform 0.3s ease;
+}
+
+.navIcons:hover {
+  transform: scale(1.1);
+}
 
 /* -------- ESTILOS PRINCIPALES -------- */
 .hyperjump-effect {

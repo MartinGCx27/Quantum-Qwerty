@@ -166,6 +166,11 @@ cython_debug/
 # Exclude machine-specific vs code settings
 .vscode/settings.json
 
+# Docker
+Dockerfile
+docker-compose.yml
+docker compose.yml
+
 # Exlude cursor file
 .cursor
 
