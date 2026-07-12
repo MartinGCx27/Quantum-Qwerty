@@ -23,3 +23,97 @@
   color: var(--qq-neutral);
   font-size: 1.1rem;
 }
+
+/* ---- Servicios de IA ---- */
+.ia-services {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.ia-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 900px;
+  margin: 3rem auto 0;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .ia-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ia-card {
+  background: var(--qq-gradient-bg);
+  border: 2px solid var(--qq-teal);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ia-card-toggle {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.ia-card-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.ia-card-toggle::marker {
+  content: '';
+}
+
+.ia-card-title {
+  font-family: "Geometr212-heavy";
+  font-size: 1.25rem;
+  color: var(--qq-teal);
+}
+
+.ia-card-summary {
+  font-family: "Montserrat-regular";
+  font-size: 0.95rem;
+  opacity: 0.85;
+  padding-right: 2rem;
+  color: var(--qq-neutral);
+}
+
+.ia-card-icon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--qq-teal);
+  transition: transform 0.3s ease;
+}
+
+.ia-card[open] .ia-card-icon {
+  transform: rotate(45deg);
+}
+
+.ia-card-detail-inner {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.ia-card-detail-inner h3 {
+  font-size: 1rem;
+  color: var(--qq-pink);
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.ia-card-detail-inner h3:first-child {
+  margin-top: 0;
+}
+
+.ia-card-detail-inner p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--qq-neutral);
+}
