@@ -149,6 +149,9 @@ def aboutUs(request):
 def services(request):
     return render(request, 'services.html')
 
+def ia_solutions(request):
+    return render(request, 'ia-solutions.html')
+
 def handling_500(request):
     return render(request, 'error-500.html')
 
