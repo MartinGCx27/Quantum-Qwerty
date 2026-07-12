@@ -629,6 +629,7 @@ body {
   /* Único acento fuera de paleta, aprobado con moderación para la página de IA:
      usado solo para el cursor del efecto "stream-in" y el punto pulsante de OmnivendIA. */
   --ia-signal: #F72585;
+  --ia-signal-rgb: 247, 37, 133;
 }
 
 /* Estilo principal del enlace que funciona como botón */

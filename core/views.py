@@ -153,6 +153,7 @@ def ia_solutions(request):
     ia_services = [
         {
             'title': 'Automatizaciones con n8n',
+            'icon': 'bi-diagram-3',
             'summary': 'Conectamos tus herramientas y automatizamos procesos repetitivos sin que nadie tenga que hacerlo a mano.',
             'que_hacemos': 'Diseñamos flujos de automatización con n8n que conectan tus aplicaciones, formularios, bases de datos y APIs, eliminando tareas manuales repetitivas.',
             'como_lo_hacemos': 'Mapeamos tus procesos actuales, identificamos los pasos automatizables y construimos flujos visuales que se ejecutan solos ante cada evento, sin depender de que alguien lo recuerde hacer.',
@@ -160,6 +161,7 @@ def ia_solutions(request):
         },
         {
             'title': 'Chatbots Inteligentes',
+            'icon': 'bi-chat-dots',
             'summary': 'Bots que atienden, responden y venden por ti, las 24 horas, en el canal donde esté tu cliente.',
             'que_hacemos': 'Creamos chatbots con IA que atienden consultas, califican clientes potenciales y acompañan el proceso de venta en WhatsApp, redes sociales y tu sitio web.',
             'como_lo_hacemos': 'Entrenamos al bot con la información real de tu negocio y definimos en qué momento debe escalar la conversación a una persona, para que nunca se sienta robótico cuando importa.',
@@ -167,6 +169,7 @@ def ia_solutions(request):
         },
         {
             'title': 'Generación de Contenido con IA',
+            'icon': 'bi-magic',
             'summary': 'Contenido para redes sociales creado y programado con IA, sin que tengas que sentarte a producirlo cada semana.',
             'que_hacemos': 'Generamos publicaciones, copys y piezas visuales para tus redes sociales con IA, y automatizamos su publicación según el calendario que definamos juntos.',
             'como_lo_hacemos': 'Partimos de tu identidad de marca y tono de comunicación, generamos variaciones de contenido y las programamos directamente en tus plataformas, sin depender de que alguien lo suba manualmente cada vez.',
@@ -174,6 +177,7 @@ def ia_solutions(request):
         },
         {
             'title': 'IA Generativa (ComfyUI)',
+            'icon': 'bi-palette',
             'summary': 'Imágenes y piezas visuales generadas con IA, adaptadas a tu marca, sin depender de un banco de imágenes genérico.',
             'que_hacemos': 'Usamos ComfyUI para generar imágenes y piezas gráficas personalizadas, desde material publicitario hasta variaciones de producto, entrenadas para respetar tu identidad visual.',
             'como_lo_hacemos': 'Construimos flujos de generación específicos para tu marca, controlando estilo, composición y consistencia entre piezas, en vez de depender de resultados genéricos de una IA pública.',
