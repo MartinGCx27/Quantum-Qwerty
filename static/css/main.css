@@ -1088,6 +1088,37 @@ body.loaded .loader {
   color: #000000 !important;
 }
 
+.ia-home-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--qq-gradient-bg);
+  border: 2px solid var(--qq-teal);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem auto 4.125rem;
+  max-width: 1100px;
+}
+
+.ia-home-banner-text h3 {
+  color: var(--qq-teal);
+  margin-bottom: 0.5rem;
+}
+
+.ia-home-banner-text p {
+  margin: 0;
+  max-width: 560px;
+}
+
+@media (max-width: 576px) {
+  .ia-home-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
 .card-services::before,
 .card-services::after,
 .card-services-2::before,

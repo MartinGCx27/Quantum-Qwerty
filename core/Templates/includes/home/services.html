@@ -83,8 +83,20 @@
           <h2 class="title-card-services">Consultoría y Optimización Digital</h2>
           <p class="card-text">Consultoría especializada para mejorar procesos empresariales, automatizar tareas recurrentes y potenciar resultados digitales.</p>
         </div>
-        <a class="services-hv click-btn btn-style504" href="{% url 'services' %}">
+        <a href="{% url 'services' %}" class="services-hv click-btn btn-style504">
           <button class="services-button-2 liquid-2">
+            <span class="span-services">Ver más</span>
+          </button>
+        </a>
+      </div>
+
+      <div class="ia-home-banner col-12" data-aos="fade-up">
+        <div class="ia-home-banner-text">
+          <h3>Soluciones de Inteligencia Artificial</h3>
+          <p>Automatizaciones, chatbots, generación de contenido y nuestro propio sistema de venta con IA: OmnivendIA.</p>
+        </div>
+        <a href="{% url 'ia_solutions' %}" class="services-hv">
+          <button class="services-button liquid">
             <span class="span-services">Ver más</span>
           </button>
         </a>
