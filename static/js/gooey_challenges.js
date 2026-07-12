@@ -266,7 +266,7 @@
       var dy    = uy - this.uniforms.uMouse.value.y;
       var speed = Math.sqrt(dx * dx + dy * dy) / dt * 1000; // UV units por segundo
       var target = Math.min(speed * 0.6, 1.0);
-      this._velocity = this._velocity * 0.7 + target * 0.3; // suavizado
+      this._velocity = this._velocity * 0.5 + target * 0.5; // suavizado
     }
     this._lastMoveTime = now;
 
@@ -302,7 +302,9 @@
     var self = this;
     this._raf = requestAnimationFrame(function () {
       self._time += 0.016;
-      self._velocity *= 0.90; // decae cuando el mouse deja de moverse
+      if (!self._hover) {
+        self._velocity *= 0.95; // decae solo después de que el mouse sale de la imagen
+      }
       self.uniforms.uTime.value = self._time;
       self.uniforms.uVelocity.value = self._velocity;
       self.renderer.render(self.scene, self.camera);
