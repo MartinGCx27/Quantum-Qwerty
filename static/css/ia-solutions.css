@@ -154,3 +154,129 @@
     opacity: 0;
   }
 }
+
+/* ---- OmnivendIA ---- */
+.omnivendia {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.omnivendia-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(var(--qq-purple-rgb), 0.35);
+  border: 1px solid var(--qq-purple);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.85rem;
+  color: var(--qq-teal);
+  margin-bottom: 1rem;
+}
+
+.ia-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ia-signal);
+  margin-right: 6px;
+  animation: iaPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes iaPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(247, 37, 133, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(247, 37, 133, 0);
+  }
+}
+
+.omnivendia-pitch {
+  max-width: 640px;
+  margin: 1rem auto 0;
+  font-size: 1.1rem;
+  color: var(--qq-neutral);
+}
+
+.omnivendia-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 3rem auto;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .omnivendia-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+.omnivendia-feature {
+  background: rgba(var(--qq-dark-accent-rgb), 0.35);
+  border: 1px solid var(--qq-navy);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.omnivendia-feature h3 {
+  font-size: 1.05rem;
+  color: var(--qq-teal);
+  margin-bottom: 0.5rem;
+}
+
+.omnivendia-feature p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--qq-neutral);
+}
+
+.omnivendia-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .omnivendia-plans {
+    grid-template-columns: 1fr;
+  }
+}
+
+.omnivendia-plan {
+  background: var(--qq-gradient-cta);
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: var(--qq-purple-dark);
+}
+
+.omnivendia-plan h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.omnivendia-plan p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.omnivendia-closing {
+  margin-top: 3rem;
+}
+
+.omnivendia-closing p {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  color: var(--qq-neutral);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-pulse-dot {
+    animation: none;
+  }
+}

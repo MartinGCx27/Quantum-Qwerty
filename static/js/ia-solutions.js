@@ -67,6 +67,7 @@
   function init() {
     document.querySelectorAll('.ia-card').forEach(initCard);
     initHoverLift('.ia-card');
+    initHoverLift('.omnivendia-plan');
   }
 
   if (document.readyState === 'loading') {
