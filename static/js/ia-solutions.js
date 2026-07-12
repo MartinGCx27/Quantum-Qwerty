@@ -1,0 +1,77 @@
+/**
+ * ia-solutions.js
+ * Mejora progresiva de los acordeones <details> de Servicios de IA:
+ * un solo abierto a la vez, fade de entrada, y efecto stream-in del texto.
+ * Si prefers-reduced-motion está activo, no se aplica ninguna mejora —
+ * el <details> nativo ya funciona sin JS (ver services-ia.html).
+ */
+
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion || typeof gsap === 'undefined') {
+    return;
+  }
+
+  function streamIn(el) {
+    var text = el.textContent;
+    var words = text.split(' ');
+    el.textContent = '';
+
+    words.forEach(function (word, i) {
+      var span = document.createElement('span');
+      span.className = 'ia-stream-word';
+      span.textContent = word + (i < words.length - 1 ? ' ' : '');
+      span.style.animationDelay = (i * 25) + 'ms';
+      el.appendChild(span);
+    });
+
+    var cursor = document.createElement('span');
+    cursor.className = 'ia-stream-cursor';
+    el.appendChild(cursor);
+
+    setTimeout(function () {
+      cursor.remove();
+    }, words.length * 25 + 300);
+  }
+
+  function initCard(card) {
+    var inner = card.querySelector('.ia-card-detail-inner');
+
+    card.addEventListener('toggle', function () {
+      if (!card.open) return;
+
+      document.querySelectorAll('.ia-card[open]').forEach(function (other) {
+        if (other !== card) other.removeAttribute('open');
+      });
+
+      if (!card.dataset.streamed) {
+        card.dataset.streamed = 'true';
+        inner.querySelectorAll('[data-stream]').forEach(streamIn);
+      }
+
+      gsap.from(inner, { opacity: 0, y: -8, duration: 0.35, ease: 'power2.out' });
+    });
+  }
+
+  function initHoverLift(selector) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      var quickY = gsap.quickTo(el, 'y', { duration: 0.25, ease: 'power2.out' });
+      el.addEventListener('mouseenter', function () { quickY(-4); });
+      el.addEventListener('mouseleave', function () { quickY(0); });
+    });
+  }
+
+  function init() {
+    document.querySelectorAll('.ia-card').forEach(initCard);
+    initHoverLift('.ia-card');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
