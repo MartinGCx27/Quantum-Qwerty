@@ -91,7 +91,7 @@ Reutiliza las librerías ya cargadas en el sitio (AOS para reveals, GSAP para in
 
 - **Entrada de secciones/cards**: `data-aos="fade-up"` con stagger (mismo patrón que ya usa `content.html`), consistente con el resto del sitio.
 - **Hover en cards** (desktop): GSAP, lift sutil `translateY(-4px) scale(1.02)` + sombra suave, 200-300ms, `power2.out` — mismo lenguaje de motion que ya se usó en el rediseño de los botones "Ver más".
-- **Expand/collapse de card**: altura animada vía GSAP (medición real de altura del contenido, no `max-height` arbitrario) + fade del contenido interno, ~400ms `power2.inOut`.
+- **Expand/collapse de card**: se implementa con `<details>/<summary>` nativo — funciona sin JavaScript (accesible por defecto, sin bugs de altura animada). GSAP solo añade una capa de pulido: fade sutil del contenido interno al abrir (~350ms `power2.out`) y fuerza que solo una card esté abierta a la vez.
 - **Stream-in del texto** (la firma visual de la página): al expandirse una card, el texto del detalle se divide en palabras (spans generados en el momento por JS — sin plugins de pago tipo SplitText) y aparece con stagger de ~20-30ms por palabra, simulando texto siendo generado. El cursor parpadeante (`--ia-signal`) marca el punto de "escritura" y desaparece al terminar.
 - **`prefers-reduced-motion`**: se respeta en todo — sin stagger, sin stream-in (el texto aparece completo de inmediato), transiciones reducidas a un fade simple.
 
