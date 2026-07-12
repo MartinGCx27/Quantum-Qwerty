@@ -1,0 +1,25 @@
+/* ---- Hero ---- */
+.ia-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--qq-gradient-bg);
+  padding: 140px 20px 80px;
+  text-align: center;
+}
+
+.ia-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.ia-hero-content h1 {
+  color: var(--qq-neutral);
+  margin-bottom: 1rem;
+}
+
+.ia-hero-content p {
+  color: var(--qq-neutral);
+  font-size: 1.1rem;
+}
