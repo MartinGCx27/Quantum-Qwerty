@@ -1224,7 +1224,7 @@ body.loaded .loader {
 .liquid-2 {
   position: relative;
   overflow: hidden;
-  transition: color 0.4s ease;
+  transition: color 0.4s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .liquid::before,
@@ -1239,7 +1239,7 @@ body.loaded .loader {
   background-size: 220% 220%;
   background-position: 0% 50%;
 
-  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.9s ease;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-position 0.9s ease;
   z-index: 1;
   transform: scaleX(0);
   transform-origin: left;
@@ -1259,10 +1259,12 @@ body.loaded .loader {
 
 .liquid-2:hover {
   color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .liquid:hover {
   color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .span-services {
