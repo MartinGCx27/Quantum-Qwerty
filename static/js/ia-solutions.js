@@ -11,9 +11,11 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (reduceMotion || typeof gsap === 'undefined') {
+  if (reduceMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     return;
   }
+
+  gsap.registerPlugin(ScrollTrigger);
 
   function streamIn(el) {
     var text = el.textContent;
@@ -64,7 +66,36 @@
     });
   }
 
+  function initHeroStreamIn() {
+    var headline = document.querySelector('.ia-hero-content [data-stream]');
+    if (headline) streamIn(headline);
+  }
+
+  function initHeroParallax() {
+    var blobs = [
+      { el: document.querySelector('.ia-hero .hero-blob-1'), yPercent: -25 },
+      { el: document.querySelector('.ia-hero .hero-blob-2'), yPercent: 20 },
+      { el: document.querySelector('.ia-hero .hero-blob-3'), yPercent: -15 }
+    ];
+
+    blobs.forEach(function (blob) {
+      if (!blob.el) return;
+      gsap.to(blob.el, {
+        yPercent: blob.yPercent,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.ia-hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+  }
+
   function init() {
+    initHeroStreamIn();
+    initHeroParallax();
     document.querySelectorAll('.ia-card').forEach(initCard);
     initHoverLift('.ia-card');
     initHoverLift('.omnivendia-plan');

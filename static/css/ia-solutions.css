@@ -292,3 +292,8 @@
     animation: none;
   }
 }
+
+/* ---- Hero parallax perf hint ---- */
+.ia-hero .hero-blob {
+  will-change: transform;
+}
