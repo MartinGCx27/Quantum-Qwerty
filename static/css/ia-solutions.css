@@ -297,3 +297,29 @@
 .ia-hero .hero-blob {
   will-change: transform;
 }
+
+/* ---- OmnivendIA ambient glow (pinned scroll moment background) ---- */
+.omnivendia {
+  position: relative;
+  overflow: hidden;
+}
+
+.omnivendia-glow {
+  position: absolute;
+  inset: -10% -10% -10% -10%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(var(--qq-purple-rgb), 0.35), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(118, 215, 217, 0.28), transparent 55%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.omnivendia-header,
+.omnivendia-features,
+.omnivendia-plans,
+.omnivendia-closing {
+  position: relative;
+  z-index: 1;
+}

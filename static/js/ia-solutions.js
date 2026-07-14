@@ -113,12 +113,38 @@
     });
   }
 
+  function initOmnivendiaPin() {
+    var section = document.querySelector('#omnivendia');
+    var features = document.querySelectorAll('.omnivendia-feature');
+    var glow = document.querySelector('.omnivendia-glow');
+    if (!section || !features.length) return;
+
+    gsap.set(features, { opacity: 0, y: 24 });
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: '+=150%',
+        scrub: 1,
+        pin: true
+      }
+    })
+      .to(features, { opacity: 1, y: 0, stagger: 0.15, ease: 'power1.out' })
+      .to(glow, { yPercent: -15, ease: 'none' }, '<');
+
+    window.addEventListener('load', function () {
+      ScrollTrigger.refresh();
+    });
+  }
+
   function init() {
     initHeroStreamIn();
     initHeroParallax();
     document.querySelectorAll('.ia-card').forEach(initCard);
     initMagneticHover('.ia-card');
     initHoverLift('.omnivendia-plan');
+    initOmnivendiaPin();
   }
 
   if (document.readyState === 'loading') {
