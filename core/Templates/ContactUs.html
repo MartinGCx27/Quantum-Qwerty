@@ -28,7 +28,7 @@ Contáctanos
 
 <section id="ContactUs">
   <div class="parents">
-    <div class="info_contact animate__animated animate__fadeInLeft">
+    <div class="info_contact" data-reveal="load">
       <img src="{% static 'img/logotipo_qq_rosa.png' %}" alt="" class="LogoContact contact_block">
       
       <div class="InfoBlock">
@@ -66,7 +66,7 @@ Contáctanos
       </div>
     </div>
     
-    <div class="form_contact animate__animated animate__fadeIn">
+    <div class="form_contact" data-reveal="load">
       <h1>Contáctanos</h1>
       <form method="post" novalidate>
         {% csrf_token %}
@@ -141,6 +141,9 @@ Contáctanos
 
 {% block js %}
 {{ block.super }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="{% static 'js/motion.js' %}"></script>
 <script src="{% static 'js/Contact-Number.js' %}"></script>
 
 <script src="{% static 'js/form.js' %}"></script>
