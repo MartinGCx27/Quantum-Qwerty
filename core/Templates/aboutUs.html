@@ -11,7 +11,7 @@
 
 {% block content %} 
 
-<section id="aboutHeader" class="aboutHeader animate__animated animate__fadeIn">
+<section id="aboutHeader" class="aboutHeader" data-reveal="load">
     <h1>Sobre nosotros</h1>
     <p> En Quantum Qwerty creemos que cada empresa merece un acompañamiento estratégico, personalizado y eficiente, respaldado por un equipo experto que transforma visión en resultados concretos. </p>
     <h3>Unique Partner</h3>
@@ -19,15 +19,15 @@
     <div class="gradient-line"></div>
 </section>
 
-<section id="ourFoundation" class="ourFoundation parent">
+<section id="ourFoundation" class="ourFoundation parent" data-reveal-group>
     
-    <div class="philosophy animate__animated animate__fadeInUp">
+    <div class="philosophy" data-reveal-child>
         <h2>Nuestra Filosofia</h2>
         <p>En Quantum Qwerty no solo somos desarrolladores apasionados, somos un equipo multidisciplinario que abarca desde el diseño gráfico, la animación, hasta la administración de servidores y el posicionamiento web sin dejar a un lado la producción de medios audiovisuales.</p>
     </div>
     
     <div class="mision-vision-wrapper">
-        <div class="card mision animate__animated animate__slideInLeft">
+        <div class="card mision" data-reveal-child>
             <h2>
                 <div class="foundation-icon-wrapper-p">
                     <img class="icon-Foundation-above" src="{% static 'img/mision-icon.png' %}">
@@ -40,7 +40,7 @@
                 soluciones para tu marca.
             </p>
         </div>
-        <div class="card vision animate__animated animate__slideInRight">
+        <div class="card vision" data-reveal-child>
             <h2>
                 <div class="foundation-icon-wrapper-p">
                     <img src="{% static 'img/vision-icon.png' %}">
@@ -58,11 +58,11 @@
     </div>
     
     <div class="values">
-        <div class="valuesHead">
+        <div class="valuesHead" data-reveal-child>
             <h2>Nuestros Valores</h2>
             <p>Los principios fundamentales que guían cada decisión y acción en Quantum Qwerty</p>
         </div>
-        <div class="values-grid ">
+        <div class="values-grid " data-reveal-child>
             <div class="card value">
                 <div class="foundation-icon-wrapper-v">
                     <img class="icon-Foundation-below" src="{% static 'img/diversity-icon.png' %}">
@@ -159,8 +159,8 @@
     </figure>
 </section>
 
-<section id="connectWithUs" class="connectWithUs">
-    <div class="connectHead">
+<section id="connectWithUs" class="connectWithUs" data-reveal-group>
+    <div class="connectHead" data-reveal-child>
         <h2 class="blink-soft">¿Listo para comenzar?</h2>
         <p>
             Conectemos y demos forma a tu visión digital con soluciones inteligentes y a la medida. 
@@ -174,34 +174,19 @@
     </div>
 </section> 
 
-<script type="module">
-    import { animationsScroll } from "{% static 'js/qq-functions.js' %}";
-    
-    animationsScroll.activate('#ourFoundation', 
-    {
-        '.valuesHead': 'slideInDown',
-        '.values-grid': 'pulse',
-    },
-    0.4
-    );
-</script>
-
-<script type="module">
-    import { animationsScroll } from "{% static 'js/qq-functions.js' %}";
-    
-    animationsScroll.activate('#connectWithUs', 
-    {
-        '.connectHead': 'heartBeat',
-    },
-    0.4
-    );
-</script>
-
 {% endblock %}
 
 {% block footer %}
 {{ block.super }}
 {% endblock %}
+
+{% block js %}
+{{ block.super }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="{% static 'js/motion.js' %}"></script>
+{% endblock %}
+
 {% block js-update-icons %}
 <script  type="module" src="{% static 'js/update-icons-scroll-about.js' %}"></script>
 {% endblock %}
