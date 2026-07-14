@@ -1267,6 +1267,13 @@ body.loaded .loader {
   transform: translateY(-2px);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .liquid:hover,
+  .liquid-2:hover {
+    transform: none;
+  }
+}
+
 .span-services {
   position: relative;
   z-index: 2;
