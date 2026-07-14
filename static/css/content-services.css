@@ -386,3 +386,63 @@
   0% { opacity: 0; transform: translateY(24px);}
   100% { opacity: 1; transform: translateY(0);}
 }
+
+/* ---- Tab destacado de Inteligencia Artificial ---- */
+.nav-tabs .nav-link.ia-tab-highlight {
+  background: linear-gradient(90deg, var(--qq-purple) 20%, var(--ia-signal) 160%) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 0 2px rgba(var(--ia-signal-rgb), 0.35), 0 4px 16px rgba(var(--ia-signal-rgb), 0.35);
+}
+
+.nav-tabs .nav-link.ia-tab-highlight:hover {
+  background: linear-gradient(90deg, var(--qq-purple) 20%, var(--ia-signal) 160%) !important;
+  color: #EAE7E5 !important;
+  box-shadow: 0 0 0 2px rgba(var(--ia-signal-rgb), 0.5), 0 6px 20px rgba(var(--ia-signal-rgb), 0.45) !important;
+}
+
+.nav-tabs .nav-link.ia-tab-highlight.active {
+  background: linear-gradient(90deg, var(--ia-signal), var(--qq-purple)) !important;
+  color: #EAE7E5 !important;
+  border: 2px solid var(--ia-signal) !important;
+  box-shadow: 0 0 0 3px rgba(var(--ia-signal-rgb), 0.35), 0 6px 24px rgba(var(--ia-signal-rgb), 0.5) !important;
+}
+
+.ia-tab-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #EAE7E5;
+  animation: iaTabPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes iaTabPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(var(--ia-signal-rgb), 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(var(--ia-signal-rgb), 0);
+  }
+}
+
+.ia-tab-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.ia-tab-cta-link {
+  color: var(--ia-signal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ia-tab-cta-link:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-tab-pulse-dot {
+    animation: none;
+  }
+}
