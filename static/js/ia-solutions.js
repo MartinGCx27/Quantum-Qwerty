@@ -54,7 +54,7 @@
         inner.querySelectorAll('[data-stream]').forEach(streamIn);
       }
 
-      gsap.from(inner, { opacity: 0, y: -8, duration: 0.35, ease: 'power2.out' });
+      gsap.from(inner, { opacity: 0, y: -8, duration: 0.4, ease: 'expo.out' });
     });
   }
 
@@ -63,6 +63,26 @@
       var quickY = gsap.quickTo(el, 'y', { duration: 0.25, ease: 'power2.out' });
       el.addEventListener('mouseenter', function () { quickY(-4); });
       el.addEventListener('mouseleave', function () { quickY(0); });
+    });
+  }
+
+  function initMagneticHover(selector) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      var quickX = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3.out' });
+      var quickY = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3.out' });
+
+      el.addEventListener('mousemove', function (e) {
+        var rect = el.getBoundingClientRect();
+        var relX = e.clientX - rect.left - rect.width / 2;
+        var relY = e.clientY - rect.top - rect.height / 2;
+        quickX(relX * 0.06);
+        quickY(relY * 0.06);
+      });
+
+      el.addEventListener('mouseleave', function () {
+        quickX(0);
+        quickY(0);
+      });
     });
   }
 
@@ -97,7 +117,7 @@
     initHeroStreamIn();
     initHeroParallax();
     document.querySelectorAll('.ia-card').forEach(initCard);
-    initHoverLift('.ia-card');
+    initMagneticHover('.ia-card');
     initHoverLift('.omnivendia-plan');
   }
 
