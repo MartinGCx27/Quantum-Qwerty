@@ -3,7 +3,7 @@
   <h2 data-aos="fade-up">Servicios de Inteligencia Artificial</h2>
   <div class="ia-cards-grid">
     {% for servicio in ia_services %}
-    <details class="ia-card" data-aos="fade-up" data-aos-delay="{% cycle '0' '100' '200' '300' %}">
+    <details class="ia-card">
       <summary class="ia-card-toggle">
         <i class="bi {{ servicio.icon }} ia-card-topic-icon" aria-hidden="true"></i>
         <span class="ia-card-title">{{ servicio.title }}</span>
