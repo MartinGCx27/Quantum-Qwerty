@@ -17,7 +17,9 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  function streamIn(el, speed, onComplete) {
+  // keepCursor: si es true, el cursor se queda parpadeando al final en vez
+  // de desaparecer (usado en el último párrafo de la secuencia de cada card).
+  function streamIn(el, speed, onComplete, keepCursor) {
     var text = el.textContent;
     var words = text.split(' ');
     el.textContent = '';
@@ -41,6 +43,8 @@
         }
         i++;
         setTimeout(next, speed || 45);
+      } else if (keepCursor) {
+        if (onComplete) onComplete();
       } else {
         setTimeout(function () {
           cursor.remove();
@@ -79,6 +83,13 @@
 
   function initCard(card) {
     var inner = card.querySelector('.ia-card-detail-inner');
+    var streamParagraphs = inner.querySelectorAll('[data-stream]');
+
+    // Ocultos desde ya (antes de que el usuario abra la card por primera
+    // vez) para que streamIn() los revele desde cero — si se ocultaran
+    // recién al abrir, alcanzaría a verse el texto completo una fracción
+    // de segundo antes de que el JS lo borre y empiece a reconstruirlo.
+    streamParagraphs.forEach(function (p) { p.style.opacity = '0'; });
 
     card.addEventListener('toggle', function () {
       if (!card.open) return;
@@ -90,11 +101,15 @@
       if (!card.dataset.streamed) {
         card.dataset.streamed = 'true';
         // Los párrafos se revelan en orden, uno después de otro terminar —
-        // no los 3 a la vez — para que se lean como una secuencia.
-        var paragraphs = Array.prototype.slice.call(inner.querySelectorAll('[data-stream]'));
+        // no los 3 a la vez — para que se lean como una secuencia. Solo el
+        // último se queda con el cursor parpadeando al terminar.
+        var paragraphs = Array.prototype.slice.call(streamParagraphs);
         (function streamNext(idx) {
           if (idx >= paragraphs.length) return;
-          streamIn(paragraphs[idx], 75, function () { streamNext(idx + 1); });
+          var p = paragraphs[idx];
+          p.style.opacity = '1';
+          var isLast = idx === paragraphs.length - 1;
+          streamIn(p, 75, function () { streamNext(idx + 1); }, isLast);
         })(0);
       }
 
@@ -213,12 +228,24 @@
         start: 'top top',
         end: '+=100%',
         scrub: 0.4,
-        pin: true
+        pin: true,
+        anticipatePin: 1
       }
     })
       .to(features, { opacity: 1, y: 0, scale: 1, stagger: 0.08, ease: 'power2.out' })
       .to(glow, { yPercent: -15, ease: 'none' }, '<');
 
+    // Recalcula tan pronto como sea posible: si las fuentes @font-face
+    // cargan después de la primera medición, el alto real del pin-wrap
+    // cambia y el pin queda mal calculado — lo que puede sentirse como un
+    // salto si el usuario ya está a la mitad del scroll cuando se corrige.
+    // document.fonts.ready normalmente resuelve mucho antes que "load"
+    // (que espera también scripts/iconos externos), así que reduce esa
+    // ventana de riesgo. Se deja "load" como respaldo por si el navegador
+    // no soporta document.fonts.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+    }
     window.addEventListener('load', function () {
       ScrollTrigger.refresh();
     });
