@@ -217,11 +217,12 @@
     if (!pinWrap || !features.length) return;
 
     // Sin esto, "top top" fija el wrapper pegado a y=0 — justo detrás del
-    // navbar fijo, que lo tapa mientras dura el pin. Se le suma un margen
-    // extra para que el contenido no quede pegado al navbar apenas se fija,
-    // sino que respete el mismo aire que ya tenía antes de empezar el pin.
+    // navbar fijo, que lo tapa mientras dura el pin. (El intento anterior
+    // de sumar 40px extra de aire causó una regresión — se revirtió a solo
+    // la altura del navbar mientras se investiga una forma segura de
+    // agregar ese respiro.)
     var navbar = document.querySelector('.custom-navbar');
-    var navbarHeight = (navbar ? navbar.offsetHeight : 0) + 40;
+    var navbarHeight = navbar ? navbar.offsetHeight : 0;
 
     // Solo opacity + scale, SIN desplazamiento en y: un offset vertical en
     // la fila de abajo se acerca temporalmente a la fila de arriba mientras
