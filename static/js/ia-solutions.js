@@ -216,7 +216,17 @@
     var glow = document.querySelector('.omnivendia-glow');
     if (!pinWrap || !features.length) return;
 
-    gsap.set(features, { opacity: 0, y: 20, scale: 0.9 });
+    // Sin esto, "top top" fija el wrapper pegado a y=0 — justo detrás del
+    // navbar fijo, que lo tapa mientras dura el pin.
+    var navbar = document.querySelector('.custom-navbar');
+    var navbarHeight = navbar ? navbar.offsetHeight : 0;
+
+    // Solo opacity + scale, SIN desplazamiento en y: un offset vertical en
+    // la fila de abajo se acerca temporalmente a la fila de arriba mientras
+    // anima (el "gap" efectivo se reduce por esos px), lo que se veía como
+    // que las tarjetas de abajo "chocaban" contra las de arriba a mitad de
+    // la animación. Sin "y", el espacio del grid nunca se comprime.
+    gsap.set(features, { opacity: 0, scale: 0.9 });
 
     // "back"/"elastic" easings no son monótonos (el valor sobrepasa la meta
     // y luego regresa) — ligados a scrub eso se siente como un salto o un
@@ -225,14 +235,14 @@
     gsap.timeline({
       scrollTrigger: {
         trigger: pinWrap,
-        start: 'top top',
+        start: 'top top+=' + navbarHeight,
         end: '+=100%',
         scrub: 0.4,
         pin: true,
         anticipatePin: 1
       }
     })
-      .to(features, { opacity: 1, y: 0, scale: 1, stagger: 0.08, ease: 'power2.out' })
+      .to(features, { opacity: 1, scale: 1, stagger: 0.08, ease: 'power2.out' })
       .to(glow, { yPercent: -15, ease: 'none' }, '<');
 
     // Recalcula tan pronto como sea posible: si las fuentes @font-face
