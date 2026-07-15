@@ -310,7 +310,12 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   max-width: 1000px;
-  margin: 0 auto;
+  /* El margen superior vive aquí (no como margin-bottom en .omnivendia-features)
+     porque .omnivendia-features está dentro del wrapper que GSAP fija con
+     pin: true, y ese margen se pierde/colapsa una vez que el pin-spacer
+     entra en juego — measured: llegaba a 0px de espacio real. Puesto en
+     .omnivendia-plans, que vive FUERA del wrapper fijado, no depende de eso. */
+  margin: 3rem auto 0;
   text-align: left;
 }
 
