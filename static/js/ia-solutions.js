@@ -17,7 +17,7 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  function streamIn(el, speed) {
+  function streamIn(el, speed, onComplete) {
     var text = el.textContent;
     var words = text.split(' ');
     el.textContent = '';
@@ -42,7 +42,10 @@
         i++;
         setTimeout(next, speed || 45);
       } else {
-        setTimeout(function () { cursor.remove(); }, 300);
+        setTimeout(function () {
+          cursor.remove();
+          if (onComplete) onComplete();
+        }, 300);
       }
     }
     next();
@@ -51,7 +54,9 @@
   // Efecto "terminal": tipeo caracter por caracter con cursor parpadeante.
   // Usado en titulares cortos (hero, OmnivendIA) en vez del stream-in por
   // palabra, que es para bloques de texto más largos (detalle del acordeón).
-  function typeIn(el, speed) {
+  // keepCursor: si es true, el cursor se queda parpadeando al final en vez
+  // de desaparecer cuando termina de escribir (usado en el hero).
+  function typeIn(el, speed, keepCursor) {
     var text = el.textContent;
     el.textContent = '';
 
@@ -65,7 +70,7 @@
         el.insertBefore(document.createTextNode(text.charAt(i)), cursor);
         i++;
         setTimeout(typeNext, speed || 20);
-      } else {
+      } else if (!keepCursor) {
         setTimeout(function () { cursor.remove(); }, 450);
       }
     }
@@ -84,7 +89,13 @@
 
       if (!card.dataset.streamed) {
         card.dataset.streamed = 'true';
-        inner.querySelectorAll('[data-stream]').forEach(function (p) { streamIn(p, 45); });
+        // Los párrafos se revelan en orden, uno después de otro terminar —
+        // no los 3 a la vez — para que se lean como una secuencia.
+        var paragraphs = Array.prototype.slice.call(inner.querySelectorAll('[data-stream]'));
+        (function streamNext(idx) {
+          if (idx >= paragraphs.length) return;
+          streamIn(paragraphs[idx], 75, function () { streamNext(idx + 1); });
+        })(0);
       }
 
       gsap.from(inner, { opacity: 0, y: -8, duration: 0.3, ease: 'expo.out' });
@@ -131,7 +142,7 @@
 
   function initHeroStreamIn() {
     var headline = document.querySelector('.ia-hero-content [data-type]');
-    if (headline) typeIn(headline, 45);
+    if (headline) typeIn(headline, 45, true);
   }
 
   function initHeroParallax() {
@@ -180,10 +191,15 @@
   }
 
   function initOmnivendiaPin() {
-    var section = document.querySelector('#omnivendia');
+    // Se fija SOLO el wrapper de header+features, no la sección completa —
+    // #omnivendia también contiene .omnivendia-plans/.omnivendia-closing,
+    // que son más altos que un viewport en total; fijar la sección entera
+    // los dejaba "escondidos" dentro del cuadro congelado y producían un
+    // salto/brinco visual al soltarse el pin y tener que "alcanzarlos".
+    var pinWrap = document.querySelector('.omnivendia-pin-wrap');
     var features = document.querySelectorAll('.omnivendia-feature');
     var glow = document.querySelector('.omnivendia-glow');
-    if (!section || !features.length) return;
+    if (!pinWrap || !features.length) return;
 
     gsap.set(features, { opacity: 0, y: 20, scale: 0.9 });
 
@@ -193,7 +209,7 @@
     // rebote, y sigue sintiéndose ágil.
     gsap.timeline({
       scrollTrigger: {
-        trigger: section,
+        trigger: pinWrap,
         start: 'top top',
         end: '+=100%',
         scrub: 0.4,
@@ -232,6 +248,7 @@
     document.querySelectorAll('.ia-card').forEach(initCard);
     initMagneticHover('.ia-card');
     initHoverLift('.omnivendia-plan');
+    initHoverLift('.omnivendia-feature');
     initOmnivendiaHeaderReveal();
     initOmnivendiaPin();
   }

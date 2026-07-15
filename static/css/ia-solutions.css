@@ -279,6 +279,13 @@
   border: 1px solid var(--qq-navy);
   border-radius: 12px;
   padding: 1.25rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.omnivendia-feature:hover {
+  border-color: var(--qq-teal);
+  background: rgba(var(--qq-dark-accent-rgb), 0.55);
+  box-shadow: 0 10px 30px rgba(118, 215, 217, 0.2);
 }
 
 .omnivendia-feature h3 {
@@ -369,6 +376,10 @@
   pointer-events: none;
   z-index: 0;
   will-change: transform;
+  /* Se desvanece antes de llegar al borde superior/inferior de la sección,
+     para que no se note un corte contra el fondo ambiental compartido. */
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
 }
 
 .omnivendia-header,
