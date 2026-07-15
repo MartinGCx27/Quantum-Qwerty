@@ -18,10 +18,10 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  var EASE = 'power1.out';
-  var DURATION = 0.45;
+  var EASE = 'power2.out';
+  var DURATION = 0.32;
   var Y_OFFSET = 16;
-  var STAGGER = 0.08;
+  var STAGGER = 0.06;
 
   function revealNow(el) {
     gsap.set(el, { opacity: 0, y: Y_OFFSET });

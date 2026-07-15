@@ -25,9 +25,12 @@
     words.forEach(function (word, i) {
       var span = document.createElement('span');
       span.className = 'ia-stream-word';
-      span.textContent = word + (i < words.length - 1 ? ' ' : '');
-      span.style.animationDelay = (i * 25) + 'ms';
+      span.textContent = word;
+      span.style.animationDelay = (i * 45) + 'ms';
       el.appendChild(span);
+      if (i < words.length - 1) {
+        el.appendChild(document.createTextNode(' '));
+      }
     });
 
     var cursor = document.createElement('span');
@@ -36,7 +39,31 @@
 
     setTimeout(function () {
       cursor.remove();
-    }, words.length * 25 + 300);
+    }, words.length * 45 + 300);
+  }
+
+  // Efecto "terminal": tipeo caracter por caracter con cursor parpadeante.
+  // Usado en titulares cortos (hero, OmnivendIA) en vez del stream-in por
+  // palabra, que es para bloques de texto más largos (detalle del acordeón).
+  function typeIn(el, speed) {
+    var text = el.textContent;
+    el.textContent = '';
+
+    var cursor = document.createElement('span');
+    cursor.className = 'ia-stream-cursor';
+    el.appendChild(cursor);
+
+    var i = 0;
+    function typeNext() {
+      if (i < text.length) {
+        el.insertBefore(document.createTextNode(text.charAt(i)), cursor);
+        i++;
+        setTimeout(typeNext, speed || 20);
+      } else {
+        setTimeout(function () { cursor.remove(); }, 450);
+      }
+    }
+    typeNext();
   }
 
   function initCard(card) {
@@ -54,29 +81,39 @@
         inner.querySelectorAll('[data-stream]').forEach(streamIn);
       }
 
-      gsap.from(inner, { opacity: 0, y: -8, duration: 0.4, ease: 'expo.out' });
+      gsap.from(inner, { opacity: 0, y: -8, duration: 0.3, ease: 'expo.out' });
     });
   }
 
   function initHoverLift(selector) {
     document.querySelectorAll(selector).forEach(function (el) {
-      var quickY = gsap.quickTo(el, 'y', { duration: 0.25, ease: 'power2.out' });
+      var quickY = gsap.quickTo(el, 'y', { duration: 0.2, ease: 'power2.out' });
       el.addEventListener('mouseenter', function () { quickY(-4); });
       el.addEventListener('mouseleave', function () { quickY(0); });
     });
   }
 
   function initMagneticHover(selector) {
+    // El jalón se normaliza contra el tamaño de CADA elemento (no una
+    // distancia fija en px) para que se sienta igual de perceptible en una
+    // tarjeta cerrada (compacta) que en una abierta (mucho más alta) — con
+    // un multiplicador fijo, mover el cursor de centro a borde en una
+    // tarjeta chica apenas generaba jalón, mientras que en una abierta era
+    // muy notorio.
+    var MAX_PULL = 9;
+
     document.querySelectorAll(selector).forEach(function (el) {
-      var quickX = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3.out' });
-      var quickY = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3.out' });
+      var quickX = gsap.quickTo(el, 'x', { duration: 0.28, ease: 'power3.out' });
+      var quickY = gsap.quickTo(el, 'y', { duration: 0.28, ease: 'power3.out' });
 
       el.addEventListener('mousemove', function (e) {
         var rect = el.getBoundingClientRect();
-        var relX = e.clientX - rect.left - rect.width / 2;
-        var relY = e.clientY - rect.top - rect.height / 2;
-        quickX(relX * 0.06);
-        quickY(relY * 0.06);
+        var relX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+        var relY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+        var pullX = gsap.utils.clamp(-MAX_PULL, MAX_PULL, relX * MAX_PULL);
+        var pullY = gsap.utils.clamp(-MAX_PULL, MAX_PULL, relY * MAX_PULL);
+        quickX(pullX);
+        quickY(pullY);
       });
 
       el.addEventListener('mouseleave', function () {
@@ -87,15 +124,16 @@
   }
 
   function initHeroStreamIn() {
-    var headline = document.querySelector('.ia-hero-content [data-stream]');
-    if (headline) streamIn(headline);
+    var headline = document.querySelector('.ia-hero-content [data-type]');
+    if (headline) typeIn(headline, 45);
   }
 
   function initHeroParallax() {
     var blobs = [
       { el: document.querySelector('.ia-hero .hero-blob-1'), yPercent: -25 },
       { el: document.querySelector('.ia-hero .hero-blob-2'), yPercent: 20 },
-      { el: document.querySelector('.ia-hero .hero-blob-3'), yPercent: -15 }
+      { el: document.querySelector('.ia-hero .hero-blob-3'), yPercent: -15 },
+      { el: document.querySelector('.ia-hero .hero-blob-ia-4'), yPercent: 30 }
     ];
 
     blobs.forEach(function (blob) {
@@ -113,24 +151,50 @@
     });
   }
 
+  function initOmnivendiaHeaderReveal() {
+    var header = document.querySelector('.omnivendia-header');
+    if (!header) return;
+
+    var title = header.querySelector('[data-type]');
+    var badge = header.querySelector('.omnivendia-badge');
+    var pitch = header.querySelector('.omnivendia-pitch');
+
+    gsap.set([badge, pitch].filter(Boolean), { opacity: 0, y: 16 });
+
+    ScrollTrigger.create({
+      trigger: header,
+      start: 'top 80%',
+      once: true,
+      onEnter: function () {
+        if (badge) gsap.to(badge, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+        if (title) typeIn(title, 45);
+        if (pitch) gsap.to(pitch, { opacity: 1, y: 0, duration: 0.35, delay: 0.12, ease: 'power2.out' });
+      }
+    });
+  }
+
   function initOmnivendiaPin() {
     var section = document.querySelector('#omnivendia');
     var features = document.querySelectorAll('.omnivendia-feature');
     var glow = document.querySelector('.omnivendia-glow');
     if (!section || !features.length) return;
 
-    gsap.set(features, { opacity: 0, y: 24 });
+    gsap.set(features, { opacity: 0, y: 20, scale: 0.9 });
 
+    // "back"/"elastic" easings no son monótonos (el valor sobrepasa la meta
+    // y luego regresa) — ligados a scrub eso se siente como un salto o un
+    // "rebote" al llegar al final del scroll. power2.out sube derecho, sin
+    // rebote, y sigue sintiéndose ágil.
     gsap.timeline({
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: '+=150%',
-        scrub: 1,
+        end: '+=100%',
+        scrub: 0.4,
         pin: true
       }
     })
-      .to(features, { opacity: 1, y: 0, stagger: 0.15, ease: 'power1.out' })
+      .to(features, { opacity: 1, y: 0, scale: 1, stagger: 0.08, ease: 'power2.out' })
       .to(glow, { yPercent: -15, ease: 'none' }, '<');
 
     window.addEventListener('load', function () {
@@ -138,12 +202,31 @@
     });
   }
 
+  function initAmbientBackground() {
+    var ambient = document.querySelector('.ia-page-ambient');
+    if (!ambient) return;
+
+    gsap.to(ambient, {
+      rotation: 12,
+      scale: 1.12,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.6
+      }
+    });
+  }
+
   function init() {
+    initAmbientBackground();
     initHeroStreamIn();
     initHeroParallax();
     document.querySelectorAll('.ia-card').forEach(initCard);
     initMagneticHover('.ia-card');
     initHoverLift('.omnivendia-plan');
+    initOmnivendiaHeaderReveal();
     initOmnivendiaPin();
   }
 

@@ -140,21 +140,23 @@ body {
 }
 
 .ia-nav-highlight {
-  background: linear-gradient(90deg, var(--qq-purple), var(--qq-teal));
+  /* !important necesario: bootstrap.min.css carga DESPUÉS de main.css y su
+     propia regla .nav-link (misma especificidad, 1 clase) declara
+     font-weight y background — por cascada, gana la de bootstrap si no
+     forzamos estas dos aquí. */
+  background: linear-gradient(90deg, var(--qq-purple), var(--qq-teal)) !important;
   color: var(--qq-neutral) !important;
-  padding: 0.5rem 1.25rem;
+  padding: 0.4rem 1rem !important;
   border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 700 !important;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  box-shadow: 0 0 0 1px rgba(234, 231, 229, 0.25), 0 4px 14px rgba(118, 215, 217, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .ia-nav-highlight:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 0 1px rgba(234, 231, 229, 0.35), 0 6px 18px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   color: var(--qq-neutral) !important;
 }
 
@@ -444,20 +446,29 @@ body {
 
 /* Centra el menú de verdad: logo y redes tienen anchos distintos, así que
    mx-auto por sí solo centraba el <ul> dentro del espacio sobrante y quedaba
-   corrido a la derecha. Con grid de 3 columnas (1fr auto 1fr) el nav queda
-   centrado respecto a toda la barra, sin depender del ancho del logo. -LGS */
+   corrido a la derecha. El grid de 3 columnas (1fr auto 1fr) todavía dependía
+   del contenido de logo/redes para repartir el espacio libre, así que en
+   pantallas más angostas (o cuando el nav crece, p.ej. el pill de IA) se
+   seguía notando el corrimiento. Centrado absoluto respecto a toda la barra:
+   así el nav queda centrado sin importar cuánto midan logo o redes. -LGS */
 @media (min-width: 62rem) {
   .custom-navbar .container-fluid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    position: relative;
   }
 
   .custom-navbar .container-fluid > .col-6.col-md-3 {
     width: auto;
   }
 
+  .custom-navbar #navbarNavDropdown {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
   .custom-navbar .container-fluid > .d-none.d-lg-flex {
-    justify-self: end;
+    margin-left: auto;
   }
 }
 
@@ -1107,7 +1118,7 @@ body.loaded .loader {
   border: 2px solid var(--qq-teal);
   border-radius: 16px;
   padding: 2rem;
-  margin: 2rem auto 4.125rem;
+  margin: 2rem auto 0;
   max-width: 1100px;
 }
 
@@ -1224,7 +1235,7 @@ body.loaded .loader {
 .liquid-2 {
   position: relative;
   overflow: hidden;
-  transition: color 0.4s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.3s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .liquid::before,
@@ -1239,7 +1250,7 @@ body.loaded .loader {
   background-size: 220% 220%;
   background-position: 0% 50%;
 
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-position 0.9s ease;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-position 0.55s ease;
   z-index: 1;
   transform: scaleX(0);
   transform-origin: left;
