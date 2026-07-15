@@ -346,9 +346,11 @@
   }
 }
 
-/* ---- Hero parallax perf hint ---- */
+/* ---- Hero parallax perf hint + falloff más suave hacia el borde de la
+   sección, para que no se note el corte contra el fondo ambiental ---- */
 .ia-hero .hero-blob {
   will-change: transform;
+  filter: blur(95px);
 }
 
 /* ---- OmnivendIA ambient glow (pinned scroll moment background) ---- */
@@ -359,11 +361,11 @@
 
 .omnivendia-glow {
   position: absolute;
-  inset: -10% -10% -10% -10%;
+  inset: -25%;
   background:
-    radial-gradient(circle at 20% 20%, rgba(var(--qq-purple-rgb), 0.32), transparent 55%),
-    radial-gradient(circle at 80% 70%, rgba(118, 215, 217, 0.26), transparent 55%);
-  filter: blur(60px);
+    radial-gradient(circle at 20% 20%, rgba(var(--qq-purple-rgb), 0.32), transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(118, 215, 217, 0.26), transparent 60%);
+  filter: blur(95px);
   pointer-events: none;
   z-index: 0;
   will-change: transform;

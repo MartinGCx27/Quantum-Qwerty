@@ -17,29 +17,35 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  function streamIn(el) {
+  function streamIn(el, speed) {
     var text = el.textContent;
     var words = text.split(' ');
     el.textContent = '';
 
-    words.forEach(function (word, i) {
-      var span = document.createElement('span');
-      span.className = 'ia-stream-word';
-      span.textContent = word;
-      span.style.animationDelay = (i * 45) + 'ms';
-      el.appendChild(span);
-      if (i < words.length - 1) {
-        el.appendChild(document.createTextNode(' '));
-      }
-    });
-
+    // El cursor se mantiene siempre como último hijo, y cada palabra se
+    // inserta justo ANTES de él — así el cursor visualmente "avanza" junto
+    // con el texto en vez de quedarse fijo al final desde el principio.
     var cursor = document.createElement('span');
     cursor.className = 'ia-stream-cursor';
     el.appendChild(cursor);
 
-    setTimeout(function () {
-      cursor.remove();
-    }, words.length * 45 + 300);
+    var i = 0;
+    function next() {
+      if (i < words.length) {
+        var span = document.createElement('span');
+        span.className = 'ia-stream-word';
+        span.textContent = words[i];
+        el.insertBefore(span, cursor);
+        if (i < words.length - 1) {
+          el.insertBefore(document.createTextNode(' '), cursor);
+        }
+        i++;
+        setTimeout(next, speed || 45);
+      } else {
+        setTimeout(function () { cursor.remove(); }, 300);
+      }
+    }
+    next();
   }
 
   // Efecto "terminal": tipeo caracter por caracter con cursor parpadeante.
@@ -78,7 +84,7 @@
 
       if (!card.dataset.streamed) {
         card.dataset.streamed = 'true';
-        inner.querySelectorAll('[data-stream]').forEach(streamIn);
+        inner.querySelectorAll('[data-stream]').forEach(function (p) { streamIn(p, 45); });
       }
 
       gsap.from(inner, { opacity: 0, y: -8, duration: 0.3, ease: 'expo.out' });
