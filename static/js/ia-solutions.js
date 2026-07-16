@@ -113,7 +113,18 @@
         // último se queda con el cursor parpadeando al terminar.
         var paragraphs = Array.prototype.slice.call(streamParagraphs);
         (function streamNext(idx) {
-          if (idx >= paragraphs.length) return;
+          if (idx >= paragraphs.length) {
+            // El refresh de arriba (al abrir) mide la sección apenas empieza
+            // a revelarse el texto, cuando los párrafos aún están casi
+            // vacíos — streamIn() los va llenando palabra por palabra durante
+            // varios segundos más, y el alto real de la card sigue creciendo
+            // en ese lapso. Sin este segundo refresh, ScrollTrigger se queda
+            // con las posiciones de esa medición temprana, ya obsoletas una
+            // vez el texto termina de aparecer — y eso es lo que producía el
+            // salto al revertir el scroll tiempo después.
+            ScrollTrigger.refresh();
+            return;
+          }
           var p = paragraphs[idx];
           p.style.opacity = '1';
           var isLast = idx === paragraphs.length - 1;
@@ -224,13 +235,17 @@
     var glow = document.querySelector('.omnivendia-glow');
     if (!pinWrap || !features.length) return;
 
-    // Sin esto, "top top" fija el wrapper pegado a y=0 — justo detrás del
-    // navbar fijo, que lo tapa mientras dura el pin. (El intento anterior
-    // de sumar 40px extra de aire causó una regresión — se revirtió a solo
-    // la altura del navbar mientras se investiga una forma segura de
-    // agregar ese respiro.)
+    // El offset para despejar el navbar NO va en el "start" del ScrollTrigger
+    // (offsets tipo 'top top+=N' hacían que, al soltarse el pin, el wrapper
+    // "saltara" a una posición distinta a la que tenía fijo — el padding-top
+    // de 100px de #omnivendia se ignora por completo mientras el wrap está
+    // en position:fixed, pero se vuelve a aplicar de golpe al volver a
+    // static, y ESA diferencia era el salto). En vez de eso, el padding va
+    // directo en el wrap: al ser parte de su propia caja, se respeta igual
+    // fijo o no, así que no hay nada que "reconciliar" al soltar el pin.
     var navbar = document.querySelector('.custom-navbar');
     var navbarHeight = navbar ? navbar.offsetHeight : 0;
+    pinWrap.style.paddingTop = navbarHeight + 'px';
 
     // Solo opacity + scale, SIN desplazamiento en y: un offset vertical en
     // la fila de abajo se acerca temporalmente a la fila de arriba mientras
@@ -246,11 +261,10 @@
     gsap.timeline({
       scrollTrigger: {
         trigger: pinWrap,
-        start: 'top top+=' + navbarHeight,
+        start: 'top top',
         end: '+=100%',
         scrub: 0.4,
-        pin: true,
-        anticipatePin: 1
+        pin: true
       }
     })
       .to(features, { opacity: 1, scale: 1, stagger: 0.08, ease: 'power2.out' })
