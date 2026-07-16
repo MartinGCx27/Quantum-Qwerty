@@ -92,6 +92,14 @@
     streamParagraphs.forEach(function (p) { p.style.opacity = '0'; });
 
     card.addEventListener('toggle', function () {
+      // Abrir o cerrar una card cambia el alto de toda la sección de
+      // Servicios de IA, lo que corre la posición de OmnivendIA (y su pin)
+      // más abajo o más arriba en el documento. Sin este refresh, el pin
+      // seguía usando las posiciones calculadas al cargar la página, ya
+      // desactualizadas, y el header de OmnivendIA terminaba encimándose
+      // con lo que hubiera en esa posición vieja.
+      ScrollTrigger.refresh();
+
       if (!card.open) return;
 
       document.querySelectorAll('.ia-card[open]').forEach(function (other) {
