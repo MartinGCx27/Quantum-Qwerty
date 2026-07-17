@@ -165,7 +165,7 @@ body {
     justify-content: center;
     padding: 0.02rem;
     border-radius: 50%;
-    background: var(--qq-gradient-bg);
+    background: linear-gradient(0deg, #6b3290 0%, #5a1b84 33%, #48166a 66%, #2d0e42 100%);
     width: 4.375rem;
     height: 4.375rem;
     margin: 0.3rem auto 1rem;

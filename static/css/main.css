@@ -135,10 +135,6 @@ body {
   transform: scale(1.1);
 }
 
-.navIcons {
-  filter: invert(1);
-}
-
 .ia-nav-highlight {
   /* !important necesario en font-weight/padding: bootstrap.min.css carga
      DESPUÉS de main.css y su propia regla .nav-link (misma especificidad,
@@ -448,6 +444,10 @@ body {
 
 
 .custom-navbar {
+  /* Estado inicial (arriba, sin scroll): glass oscuro de siempre — el logo
+     rosa/gradiente es el que se usa aquí, pensado para contrastar sobre
+     este tono oscuro (ver NavbarManager.initScrollColors en qq-functions.js,
+     que hace el swap de logo real). */
   background-color: rgba(var(--qq-dark-accent-rgb), 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -465,6 +465,10 @@ body {
 }
 
 .custom-navbar.scrolled {
+  /* Estado invertido tras el scroll: mismo glass, pero con un lavado claro
+     encima — aquí es donde el logo azul/morado (primario) entra, porque
+     necesita un fondo más claro para que "Qwerty" (en navy) no se pierda. */
+  background-image: linear-gradient(rgba(234, 231, 229, 0.35), rgba(234, 231, 229, 0.35));
   background-color: rgba(var(--qq-dark-accent-rgb), 0.75);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
@@ -884,9 +888,9 @@ img.wordpress {
 /* --- TERMINA SLIDER ---LGS */
 /* --- Sección de servicios -Memix */
 .services {
-  margin-bottom: 4.135rem !important;
+  margin-bottom: 0 !important;
   margin-top: 0.9rem !important;
-  
+
 }
 .services-text{
   text-align: center;
@@ -1394,6 +1398,10 @@ body.loaded .loader {
 
 .desafios {
   padding: 60px 20px;
+  /* El banner de IA justo arriba ya trae su propio padding inferior (2rem);
+     sumado a este padding-top completo se sentía como demasiado espacio
+     muerto entre "...OmnivendIA." y "¡Nos encantan los desafíos!". */
+  padding-top: 32px;
   background-color: transparent;
   text-align: center;
   width: 100%;
@@ -1403,6 +1411,9 @@ body.loaded .loader {
 .desafios h2,
 .desafios-subtitulo {
   color: #EAE7E5;
+  /* El <h2> trae su margin-top por defecto del navegador encima del
+     padding de la sección — sumados se veían como un salto mayor al real. */
+  margin-top: 0;
 }
 
 .desafios-grid {

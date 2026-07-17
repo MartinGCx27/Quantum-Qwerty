@@ -17,6 +17,38 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
+  // El método ESTÁTICO ScrollTrigger.refresh() recalcula TODOS los triggers
+  // de la página de una sola pasada, y en este setup concreto eso corrompe
+  // el "start" de triggers con pin cuando se llama estando desplazado del
+  // top del documento (confirmado empíricamente: con scrollY=0 el valor
+  // recalculado es correcto; con scrollY>0, sale corrido casi exactamente
+  // por esa misma cantidad de px, sin importar reintentos, refresh(true) ni
+  // pinType alternativo). Llamar .refresh() en cada INSTANCIA por separado
+  // sí recalcula bien en cualquier posición de scroll — que es justo el
+  // caso real: el usuario tiene que haber scrolleado para llegar a abrir
+  // una card, así que nunca vamos a refrescar parados en el top.
+  function refreshAllTriggers() {
+    ScrollTrigger.getAll().forEach(function (st) { st.refresh(); });
+  }
+
+  // ScrollTrigger, por defecto, refresca solo con SU PROPIO método estático
+  // (el mismo que arriba se identificó como buggy) cada vez que la ventana
+  // dispara 'resize' — eso queda fuera de nuestro control porque ese
+  // refresh interno no pasa por refreshAllTriggers(). Confirmado
+  // empíricamente: un simple resize de ventana con la página scrolleada
+  // corrompía pinStart/pinEnd exactamente igual (valores negativos), lo que
+  // más tarde se traduce en que las features de OmnivendIA se encimen con
+  // los planes al bajar y volver a subir. Se quita 'resize' de los eventos
+  // que ScrollTrigger maneja solo, y se reemplaza por nuestro propio
+  // listener (debounced) que sí usa el refresh seguro.
+  ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
+
+  var resizeRefreshTimeout;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeRefreshTimeout);
+    resizeRefreshTimeout = setTimeout(refreshAllTriggers, 200);
+  });
+
   // keepCursor: si es true, el cursor se queda parpadeando al final en vez
   // de desaparecer (usado en el último párrafo de la secuencia de cada card).
   function streamIn(el, speed, onComplete, keepCursor) {
@@ -98,7 +130,7 @@
       // seguía usando las posiciones calculadas al cargar la página, ya
       // desactualizadas, y el header de OmnivendIA terminaba encimándose
       // con lo que hubiera en esa posición vieja.
-      ScrollTrigger.refresh();
+      refreshAllTriggers();
 
       if (!card.open) return;
 
@@ -111,20 +143,21 @@
         // Los párrafos se revelan en orden, uno después de otro terminar —
         // no los 3 a la vez — para que se lean como una secuencia. Solo el
         // último se queda con el cursor parpadeando al terminar.
+        //
+        // Antes había un segundo refreshAllTriggers() aquí (al terminar todo
+        // el streaming), porque la card seguía creciendo mientras el texto
+        // se escribía. Ya no: equalizeCardHeights() reserva de antemano el
+        // alto de la card MÁS ALTA de las 4 como min-height de todas — así
+        // que abrir cualquiera reserva ya el espacio final desde el primer
+        // frame, y la altura real nunca vuelve a cambiar durante el
+        // streaming. El refresh de arriba (al abrir/cerrar) ya alcanza a
+        // capturar esa altura correcta de una sola vez; un segundo refresh
+        // ya no aporta nada y solo agrega otra oportunidad de que
+        // ScrollTrigger recalcule mal si el usuario ya está scrolleando en
+        // ese momento (la causa raíz de varios saltos que vimos antes).
         var paragraphs = Array.prototype.slice.call(streamParagraphs);
         (function streamNext(idx) {
-          if (idx >= paragraphs.length) {
-            // El refresh de arriba (al abrir) mide la sección apenas empieza
-            // a revelarse el texto, cuando los párrafos aún están casi
-            // vacíos — streamIn() los va llenando palabra por palabra durante
-            // varios segundos más, y el alto real de la card sigue creciendo
-            // en ese lapso. Sin este segundo refresh, ScrollTrigger se queda
-            // con las posiciones de esa medición temprana, ya obsoletas una
-            // vez el texto termina de aparecer — y eso es lo que producía el
-            // salto al revertir el scroll tiempo después.
-            ScrollTrigger.refresh();
-            return;
-          }
+          if (idx >= paragraphs.length) return;
           var p = paragraphs[idx];
           p.style.opacity = '1';
           var isLast = idx === paragraphs.length - 1;
@@ -279,10 +312,10 @@
     // ventana de riesgo. Se deja "load" como respaldo por si el navegador
     // no soporta document.fonts.
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+      document.fonts.ready.then(function () { refreshAllTriggers(); });
     }
     window.addEventListener('load', function () {
-      ScrollTrigger.refresh();
+      refreshAllTriggers();
     });
   }
 
@@ -290,9 +323,14 @@
     var ambient = document.querySelector('.ia-page-ambient');
     if (!ambient) return;
 
+    // El mismo drift vertical (yPercent) que antes solo vivía en
+    // .omnivendia-glow durante su pin local, extendido a toda la página:
+    // el fondo ambiental ahora también se desplaza en Y ligado al progreso
+    // de scroll completo, además de su rotación/escala existente.
     gsap.to(ambient, {
       rotation: 12,
       scale: 1.12,
+      yPercent: -20,
       ease: 'none',
       scrollTrigger: {
         trigger: document.body,
@@ -303,7 +341,54 @@
     });
   }
 
+  // Cada card de Servicios de IA tiene una cantidad de texto distinta, y
+  // mientras streamIn() escribe palabra por palabra, la altura real de la
+  // card ABIERTA sigue cambiando durante varios segundos — eso corría la
+  // posición de todo lo que viene después (incluido el pin de OmnivendIA)
+  // en tiempo real, y ScrollTrigger no podía mantenerse al día sin generar
+  // saltos visibles si el usuario scrolleaba justo en ese lapso (intentar
+  // refrescar cada pocas palabras solo lo empeoró — cada refresh de por sí
+  // es una corrección brusca, y hacerlo seguido se sentía como saltos
+  // constantes). La solución real es que la altura NUNCA cambie una vez
+  // abierta: se mide de antemano el alto natural de las 4 cards con su
+  // texto COMPLETO (antes de que streamIn() lo borre para reconstruirlo) y
+  // se reserva ese máximo como min-height — así, sin importar qué card se
+  // abra o en qué punto vaya el streaming, el espacio ya está apartado
+  // desde el primer frame y nada de lo que viene después se mueve.
+  function equalizeCardHeights() {
+    var inners = document.querySelectorAll('.ia-card-detail-inner');
+    if (!inners.length) return;
+
+    var maxHeight = 0;
+    inners.forEach(function (inner) {
+      // inner.clientWidth es 0 mientras la <details> está cerrada (display:
+      // none heredado) — el <details>/.ia-card en sí SÍ se renderiza cerrado
+      // (solo el <summary> es visible), así que su ancho es la referencia
+      // correcta para medir cómo envolvería el texto una vez abierto.
+      var card = inner.closest('.ia-card');
+      var width = card ? card.clientWidth : inner.clientWidth;
+      var prevCssText = inner.style.cssText;
+      inner.style.cssText = 'display:block !important; position:absolute; visibility:hidden; width:' + width + 'px;';
+      maxHeight = Math.max(maxHeight, inner.scrollHeight);
+      inner.style.cssText = prevCssText;
+    });
+
+    inners.forEach(function (inner) {
+      inner.style.minHeight = maxHeight + 'px';
+    });
+  }
+
   function init() {
+    equalizeCardHeights();
+    window.addEventListener('resize', function () {
+      // Se limpia primero para no medir contra el min-height ya aplicado
+      // (si no, el máximo solo podría crecer, nunca achicarse al pasar de
+      // mobile a desktop).
+      document.querySelectorAll('.ia-card-detail-inner').forEach(function (inner) {
+        inner.style.minHeight = '';
+      });
+      equalizeCardHeights();
+    });
     initAmbientBackground();
     initHeroStreamIn();
     initHeroParallax();

@@ -3,7 +3,15 @@
 .section.content-services {
   background: var(--qq-gradient-bg) !important;
   background-image: none !important;
-  padding: 64px 0 40px 0;
+  /* El padding inferior extra (antes vivía como margin-top en .footer,
+     compartido por todo el sitio) da espacio a las burbujas del footer
+     (suben hasta 10rem por encima de su borde) para que no se encimen con
+     el texto "Ver todo sobre IA →". Puesto aquí en vez de en .footer:
+     esta sección tiene su propio fondo (el mismo gradiente de marca), así
+     que el espacio extra se funde con él en vez de dejar ver un bloque de
+     otro color detrás — como pasaba en páginas donde justo antes del
+     footer hay una sección de color sólido distinto (ej. .connectWithUs). */
+  padding: 64px 0 180px 0;
   position: relative;
   z-index: 2;
   overflow: hidden;
@@ -371,6 +379,19 @@
     white-space: normal !important;
     word-break: break-word !important;
     box-sizing: border-box;
+  }
+
+  /* El tab de IA es el 7mo (impar) en un grid de 2 columnas: sin esto queda
+     solo en la última fila, pegado a la columna izquierda en vez de
+     centrado. Se le da toda la fila y se deja como pill de ancho natural
+     centrado, igual que su tratamiento en el navbar. */
+  .services-tabs .nav-tabs .nav-item:last-child {
+    grid-column: 1 / -1;
+    width: auto !important;
+    justify-self: center;
+  }
+  .services-tabs .nav-tabs .nav-item:last-child .nav-link {
+    width: auto !important;
   }
 }
 

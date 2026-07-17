@@ -29,16 +29,18 @@
 
 <body>
 
-  <nav id="menu" class="navbar navbar-expand-lg fixed-top custom-navbar">
+  <nav id="menu" class="navbar navbar-expand-lg fixed-top custom-navbar navbar-dark">
     <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between">
 
       <div class="col-6 col-md-3">
         <a class="navbar-brand" href="{% url 'index' %}">
-          <img src="{% static 'img/logotipo_qq_rosa.png' %}" alt="Logo"
+          <img src="{% static 'img/logotipo_qq_rosa.png' %}" data-src-normal="{% static 'img/logotipo_qq.png' %}"
+            data-src-rosa="{% static 'img/logotipo_qq_rosa.png' %}" alt="Logo"
             class="d-inline-block align-text-top navbar-logo d-none d-md-inline-block">
         </a>
         <a class="navbar-brand" href="{% url 'index' %}">
-          <img src="{% static 'img/logo_qq_rosa.png' %}" alt="Logo"
+          <img src="{% static 'img/logo_qq_rosa.png' %}" data-src-normal="{% static 'img/logo_qq.png' %}"
+            data-src-rosa="{% static 'img/logo_qq_rosa.png' %}" alt="Logo"
             class="d-inline-block align-text-top d-inline-block d-md-none nav-responsive-logo">
         </a>
       </div>
@@ -216,8 +218,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="{% static 'js/motion.js' %}"></script>
   <script src="{% static 'js/gooey_challenges.js' %}"></script>
   <script src="{% static 'js/challenges.js' %}"></script>
 
