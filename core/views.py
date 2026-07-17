@@ -30,12 +30,12 @@ def index(request):
         {'src': 'img/wordpress.png', 'class': 'wordpress'}
     ]
     desafios = [
-        {'titulo': 'Visión por computadora', 'icono_url': static('img/exploring2.png')},
-        {'titulo': 'Educación',              'icono_url': static('img/methodWork1.jpg')},
-        {'titulo': 'Web shops',              'icono_url': static('img/web-c.jpg')},
-        {'titulo': 'Landing pages',          'icono_url': static('img/brand-services.jpg')},
-        {'titulo': 'Dashboards',             'icono_url': static('img/data-services.jpg')},
-        {'titulo': 'Apps',                   'icono_url': static('img/methodWork3.jpg')},
+        {'titulo': 'Visión por computadora', 'icono_url': static('img/computer_vision.png')},
+        {'titulo': 'Educación',              'icono_url': static('img/elearning.png')},
+        {'titulo': 'Web shops',              'icono_url': static('img/web_shops.png')},
+        {'titulo': 'Landing pages',          'icono_url': static('img/landing1.png')},
+        {'titulo': 'Dashboards',             'icono_url': static('img/dashboard.png')},
+        {'titulo': 'Apps',                   'icono_url': static('img/apps.png')},
     ]
     
     # pdb.set_trace()
@@ -43,7 +43,7 @@ def index(request):
 
 
     
-def ContactUs(request):
+def contactUs(request):
     # Verificamos si la petición es POST y además viene por AJAX (usando cabecera x-requested-with) -LGS
     # EVITA LA RECARGA DEL SUBMIT-LGS
     if request.method == 'POST' and request.headers.get('x-requested-with') == 'XMLHttpRequest':
@@ -136,7 +136,7 @@ def ContactUs(request):
     # Si NO es POST o no es AJAX, simplemente mostramos el formulario vacío -LGS
     form = FormContact()
     # pdb.set_trace()
-    return render(request, 'ContactUs.html', {
+    return render(request, 'contactUs.html', {
          'form': form,
          'RECAPTCHA_SITE_KEY': settings.RECAPTCHA_SITE_KEY 
         })

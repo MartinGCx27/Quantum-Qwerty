@@ -1,27 +1,36 @@
+/**
+ * challenges.js
+ * Touch button behavior + drag-to-scroll en desktop para el grid de desafíos.
+ */
 
-  document.querySelectorAll('.desafio-item').forEach(item => {
-    const img = item.querySelector('img');
+document.querySelectorAll('.button-challenges').forEach(function (button) {
+  button.addEventListener('touchstart', function () {
+    button.classList.add('hover');
+    setTimeout(function () { button.classList.remove('hover'); }, 1000);
+  });
+});
 
-    item.addEventListener('mousemove', e => {
-      const rect = item.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      img.style.clipPath = `circle(80px at ${x}px ${y}px)`;
-      img.style.filter = 'none'; // revela a color
-    });
+(function () {
+  var grid = document.querySelector('.desafios-grid');
+  if (!grid) return;
 
-    item.addEventListener('mouseleave', () => {
-      img.style.clipPath = `circle(0% at 0 0)`;
-      img.style.filter = 'grayscale(100%)';
-    });
+  var dragging = false;
+  var startX, scrollLeft;
+
+  grid.addEventListener('mousedown', function (e) {
+    dragging  = true;
+    startX    = e.pageX - grid.offsetLeft;
+    scrollLeft = grid.scrollLeft;
+    e.preventDefault();
   });
 
- document.querySelectorAll('.button-challenges').forEach(button => {
-    button.addEventListener('touchstart', () => {
-      button.classList.add('hover');
-
-      // Quitar la clase después de un tiempo (por ejemplo, 1 segundo)
-      setTimeout(() => button.classList.remove('hover'), 1000);
-    });
+  document.addEventListener('mouseup', function () {
+    dragging = false;
   });
 
+  document.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var x = e.pageX - grid.offsetLeft;
+    grid.scrollLeft = scrollLeft - (x - startX) * 1.5;
+  });
+})();

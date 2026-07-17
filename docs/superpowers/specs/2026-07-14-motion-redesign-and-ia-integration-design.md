@@ -6,7 +6,7 @@
 ## Contexto
 
 El sitio hoy anima con dos mecanismos separados:
-- `qq-functions.js` (`animationsScroll.activate`) aplica clases de Animate.css cuando una sección entra al viewport (`IntersectionObserver`). Usado en 3 sitios: `includes/home/about-us.html`, y dos veces en `aboutUs.html` (`#ourFoundation`, `#connectWithUs`). `aboutUs.html` y `ContactUs.html` también tienen clases `animate__animated` estáticas aplicadas al cargar (sin scroll-trigger).
+- `qq-functions.js` (`animationsScroll.activate`) aplica clases de Animate.css cuando una sección entra al viewport (`IntersectionObserver`). Usado en 3 sitios: `includes/home/about-us.html`, y dos veces en `aboutUs.html` (`#ourFoundation`, `#connectWithUs`). `aboutUs.html` y `contactUs.html` también tienen clases `animate__animated` estáticas aplicadas al cargar (sin scroll-trigger).
 - La página `/inteligencia-artificial/` (recién construida) ya usa GSAP + `prefers-reduced-motion` de forma aislada (`static/js/ia-solutions.js`).
 - Los botones de servicio (`.liquid`/`.liquid-2`, en `main.css:1223-1266`) usan un efecto de "relleno líquido" con `cubic-bezier` puro en CSS — ya usa `transform`/`background-position`, no anima layout.
 
@@ -18,7 +18,7 @@ Se excluye explícitamente de este trabajo el efecto gooey/Three.js de las tarje
 
 ## Fase 1 — Sistema de movimiento restringido (páginas existentes)
 
-**Alcance:** `includes/home/about-us.html`, `aboutUs.html`, `ContactUs.html` (los 3 puntos reales que usan Animate.css hoy — no hay más).
+**Alcance:** `includes/home/about-us.html`, `aboutUs.html`, `contactUs.html` (los 3 puntos reales que usan Animate.css hoy — no hay más).
 
 **Arquitectura:** Nuevo módulo `static/js/motion.js` (vanilla JS + GSAP, sin bundler, mismo patrón que `ia-solutions.js`): expone una función `revealOnScroll(selector, { y, stagger })` que usa `ScrollTrigger` con `opacity: 0, y: 12-24px, duration: 0.35-0.5s, ease: 'power1.out'` (offsets pequeños — se lee como fade, no como slide, según la guía de motion consultada). Reemplaza las 3 llamadas a `animationsScroll.activate(...)` y las clases `animate__animated` estáticas por atributos `data-reveal` en el HTML, inicializados por `motion.js` en `DOMContentLoaded`. Respeta `prefers-reduced-motion` (no-op total, contenido visible de inmediato — igual que ya hace `ia-solutions.js`).
 

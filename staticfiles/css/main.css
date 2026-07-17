@@ -54,8 +54,8 @@ body {
 }
 
 body {
-  background: #6B3290;
-  background: linear-gradient(0deg, #6b3290 0%, #5a1b84 33%, #48166a 66%, #2d0e42 100%);
+  background: var(--qq-purple);
+  background: var(--qq-gradient-bg);
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
@@ -106,15 +106,11 @@ body {
   bottom: -0.125rem;
   /* equivale a -2px, línea más cerca del texto */
   left: 0;
-  background-color: white;
+  background-color: var(--qq-teal);
   visibility: visible;
   /* Cambiaré esta para evitar parpadeo */
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 1rem;
-}
-
-.scrolled .nav-link::before {
-  background-color: black;
 }
 
 .nav-link:hover:before,
@@ -139,12 +135,62 @@ body {
   transform: scale(1.1);
 }
 
+.ia-nav-highlight {
+  /* !important necesario en font-weight/padding: bootstrap.min.css carga
+     DESPUÉS de main.css y su propia regla .nav-link (misma especificidad,
+     1 clase) también las declara — por cascada, gana la de bootstrap si no
+     forzamos aquí. background no necesita !important: ya es transparente
+     por defecto en bootstrap, sin degradado, como se pidió. */
+  color: var(--qq-neutral) !important;
+  padding: 0.4rem 1rem !important;
+  border-radius: 999px;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: iaNavPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes iaNavPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(118, 215, 217, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(118, 215, 217, 0);
+  }
+}
+
+@keyframes iaNavPulseHover {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(118, 215, 217, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(118, 215, 217, 0);
+  }
+}
+
+.ia-nav-highlight:hover {
+  transform: translateY(-2px);
+  color: var(--qq-neutral) !important;
+  animation: iaNavPulseHover 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-nav-highlight {
+    animation: none;
+  }
+}
+
+.ia-nav-highlight::before {
+  display: none;
+}
+
 /* -------- ESTILOS PRINCIPALES -------- */
 .hyperjump-effect {
   position: relative;
   width: 100%;
   height: 100vh;
-  background: black;
+  background: var(--qq-gradient-bg);
   overflow: hidden;
   z-index: 1;
 }
@@ -158,6 +204,38 @@ body {
   pointer-events: none;
   top: 0;
   left: 0;
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-blob-1 {
+  width: 26rem;
+  height: 26rem;
+  background: radial-gradient(circle, rgba(118, 215, 217, 0.35), transparent 70%);
+  top: -8rem;
+  right: -6rem;
+}
+
+.hero-blob-2 {
+  width: 20rem;
+  height: 20rem;
+  background: radial-gradient(circle, rgba(232, 169, 216, 0.30), transparent 70%);
+  bottom: -6rem;
+  left: 15%;
+}
+
+.hero-blob-3 {
+  width: 14rem;
+  height: 14rem;
+  background: radial-gradient(circle, rgba(var(--qq-purple-rgb), 0.45), transparent 70%);
+  bottom: 4rem;
+  right: 12%;
 }
 
 .overlay-text.qq-text {
@@ -197,7 +275,7 @@ body {
   font-weight: bold;
   color: #5A1B84;
   font-family: "Geometr212 BkCn BT", sans-serif;
-  text-shadow: 0 0 10px #00e5ff, 0 0 20px #014276;
+  text-shadow: 0 0 10px var(--qq-teal), 0 0 20px var(--qq-navy);
 }
 
 .overlay-text.qq-text p:nth-of-type(1) {
@@ -215,7 +293,7 @@ body {
 }
 
 .resaltado {
-  color: #00e5ff;
+  color: var(--qq-teal);
   font-weight: bold;
 }
 
@@ -366,13 +444,19 @@ body {
 
 
 .custom-navbar {
-  background-color: transparent;
-  transition: background-color 0.8s ease, color 0.8s ease;
+  /* Estado inicial (arriba, sin scroll): glass oscuro de siempre — el logo
+     rosa/gradiente es el que se usa aquí, pensado para contrastar sobre
+     este tono oscuro (ver NavbarManager.initScrollColors en qq-functions.js,
+     que hace el swap de logo real). */
+  background-color: rgba(var(--qq-dark-accent-rgb), 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
   z-index: 1000;
 }
 
 .custom-navbar .nav-link:hover {
-  color: #76D7D9;
+  color: var(--qq-teal);
 }
 
 .custom-navbar .nav-link,
@@ -380,19 +464,41 @@ body {
   color: #ffffff;
 }
 
-
 .custom-navbar.scrolled {
-  background-color: #ffffff;
-  box-shadow: 0 2px 4px #0000001a;
+  /* Estado invertido tras el scroll: mismo glass, pero con un lavado claro
+     encima — aquí es donde el logo azul/morado (primario) entra, porque
+     necesita un fondo más claro para que "Qwerty" (en navy) no se pierda. */
+  background-image: linear-gradient(rgba(234, 231, 229, 0.35), rgba(234, 231, 229, 0.35));
+  background-color: rgba(var(--qq-dark-accent-rgb), 0.75);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
 
-.custom-navbar.scrolled .nav-link:hover {
-  color: #014276 !important;
-}
+/* Centra el menú de verdad: logo y redes tienen anchos distintos, así que
+   mx-auto por sí solo centraba el <ul> dentro del espacio sobrante y quedaba
+   corrido a la derecha. El grid de 3 columnas (1fr auto 1fr) todavía dependía
+   del contenido de logo/redes para repartir el espacio libre, así que en
+   pantallas más angostas (o cuando el nav crece, p.ej. el pill de IA) se
+   seguía notando el corrimiento. Centrado absoluto respecto a toda la barra:
+   así el nav queda centrado sin importar cuánto midan logo o redes. -LGS */
+@media (min-width: 62rem) {
+  .custom-navbar .container-fluid {
+    position: relative;
+  }
 
-.custom-navbar.scrolled .nav-link,
-.custom-navbar.scrolled .navbar-brand {
-  color: #000000 !important;
+  .custom-navbar .container-fluid > .col-6.col-md-3 {
+    width: auto;
+  }
+
+  .custom-navbar #navbarNavDropdown {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .custom-navbar .container-fluid > .d-none.d-lg-flex {
+    margin-left: auto;
+  }
 }
 
 #scrollToTopBtn {
@@ -430,7 +536,7 @@ body {
 
 #scrollToTopBtn i {
   font-size: 1.25rem;
-  color: #6B3290;
+  color: var(--qq-purple);
   transition: color 0.4s ease;
 }
 
@@ -440,7 +546,7 @@ body {
 
 /* Estilos de la seccion 'sobre nostros' del home -Fer */
 #about-us {
-  background-color: #6f42c1;
+  background-color: var(--qq-purple);
   padding: 6.25rem 2.5rem;
   min-height: 20vh;
   position: relative;
@@ -544,7 +650,31 @@ body {
 :root {
   --font: Montserrat;
   --main-clr: #76D7D9; /* color principal para texto, bordes y animaciones #0ebac5*/
-} 
+
+  /* Brand Book 2024 — paleta oficial */
+  --qq-purple: #5A1B84;
+  --qq-purple-rgb: 90, 27, 132;
+  --qq-navy: #014276;
+  --qq-pink: #E8A9D8;
+  --qq-teal: #76D7D9;
+  --qq-neutral: #EAE7E5;
+  --qq-dark-accent: #022C44;
+  --qq-dark-accent-rgb: 2, 44, 68;
+
+  /* Tonos oscuros derivados — usados en el degradé de fondo y como base de secciones oscuras */
+  --qq-navy-dark: #011f30;
+  --qq-purple-dark: #1b1140;
+  --qq-purple-dark-rgb: 27, 17, 64;
+  --qq-purple-deep: #3a1458;
+
+  --qq-gradient-bg: linear-gradient(135deg, var(--qq-navy-dark) 0%, var(--qq-purple-dark) 55%, var(--qq-purple-deep) 100%);
+  --qq-gradient-cta: linear-gradient(90deg, var(--qq-pink), var(--qq-teal));
+
+  /* Único acento fuera de paleta, aprobado con moderación para la página de IA:
+     usado solo para el cursor del efecto "stream-in" y el punto pulsante de OmnivendIA. */
+  --ia-signal: #F72585;
+  --ia-signal-rgb: 247, 37, 133;
+}
 
 /* Estilo principal del enlace que funciona como botón */
 .button-know-us {
@@ -758,9 +888,9 @@ img.wordpress {
 /* --- TERMINA SLIDER ---LGS */
 /* --- Sección de servicios -Memix */
 .services {
-  margin-bottom: 4.135rem !important;
+  margin-bottom: 0 !important;
   margin-top: 0.9rem !important;
-  
+
 }
 .services-text{
   text-align: center;
@@ -776,10 +906,10 @@ img.wordpress {
   align-items: center;
   justify-content: center;
   box-shadow: #76D7D9 0px 0px 50px 0px;
-  background: linear-gradient(328deg, #76d7d9 0%, #2d8285 45%, #200636 66%, #2f0f40 100%);
+  background: var(--qq-gradient-bg);
   color: #EAE7E5 !important;
   overflow: visible;
-  border: 2px solid #0ff;
+  border: 2px solid var(--qq-teal);
   height: 37.5rem !important;
 
 }
@@ -819,7 +949,7 @@ img.wordpress {
   left: 0;
   width: 30px;
   height: 30px;
-  background: linear-gradient(120deg, #76D7D9 35%, #a78bfa 100%);
+  background: linear-gradient(120deg, var(--qq-teal) 35%, var(--qq-purple) 100%);
   border-radius: 50%;
   animation: gooey-move 1.4s infinite cubic-bezier(.77,0,.18,1);
   z-index: 2;
@@ -836,7 +966,7 @@ img.wordpress {
 }
 .gooey .dots span:nth-child(1) {
   left: 15px; animation-delay: 0.2s;
-  background: #a78bfa;
+  background: var(--qq-purple);
 }
 .gooey .dots span:nth-child(2) {
   left: 30px; animation-delay: 0.4s;
@@ -982,7 +1112,7 @@ body.loaded .loader {
 
 .card-services .services-button,
 .card-services-2 .services-button-2 {
-  background-color: #00d4ff;
+  background: var(--qq-gradient-cta);
   color: #ffffff;
   border: none;
   padding: 0.4rem 1.2rem;
@@ -994,7 +1124,7 @@ body.loaded .loader {
 
 .card-services .services-button:hover,
 .card-services-2 .services-button-2:hover {
-  background-color: #00bcd4;
+  background: var(--qq-gradient-cta);
   color: #fff;
 }
 
@@ -1002,9 +1132,51 @@ body.loaded .loader {
 
 
 .card-services-2 {
-  background: linear-gradient(318deg, #e8abd9 0%, #edbae0 33%, #76d7d9 68%, #3b6c6d 100%);
+  background: var(--qq-gradient-cta);
   box-shadow: #E8A9D8 0px 0px 50px 0px;
   color: #000000 !important;
+}
+
+.ia-home-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--qq-gradient-bg);
+  border: 2px solid var(--qq-teal);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem auto 0;
+  max-width: 1100px;
+}
+
+.ia-home-banner-text h3 {
+  color: var(--qq-teal);
+  margin-bottom: 0.5rem;
+}
+
+.ia-home-banner-text p {
+  margin: 0;
+  max-width: 560px;
+}
+
+@media (max-width: 576px) {
+  .ia-home-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ia-home-banner .services-button {
+    background: var(--qq-gradient-cta);
+    color: #ffffff;
+    border: none;
+    padding: 0.4rem 1.2rem;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 2px 2px 8px #00000050;
+    font-size: 0.9rem;
+  }
 }
 
 .card-services::before,
@@ -1014,7 +1186,7 @@ body.loaded .loader {
   content: "";
   position: absolute;
   inset: -4px;
-  border: 2px solid #0ff;
+  border: 2px solid var(--qq-teal);
   border-radius: inherit;
   animation: pulseOut 2.5s ease-out infinite;
   opacity: 0;
@@ -1064,12 +1236,12 @@ body.loaded .loader {
   padding: 1.5rem 3rem;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #200636;
-  border: 2px solid #1a5584 !important;
+  color: var(--qq-teal);
+  border: 2px solid var(--qq-navy) !important;
   border-radius: 13px;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.4s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   min-width: 200px;
   display: inline-block;
   margin: 15px;
@@ -1077,15 +1249,22 @@ body.loaded .loader {
   background: transparent !important
 }
 
+.services-button:hover,
+.services-button-2:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
 .services-button-2 {
-  border: 2px solid #646cff !important;
+  border: 2px solid var(--qq-purple) !important;
+  color: var(--qq-purple-dark);
 }
 
 .liquid,
 .liquid-2 {
   position: relative;
   overflow: hidden;
-  transition: color 0.4s ease;
+  transition: color 0.3s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .liquid::before,
@@ -1096,29 +1275,43 @@ body.loaded .loader {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(318deg,#000d18 0%, #014276 50%, #1a5584 100%);
-  
-  transition: transform 0.5s ease;
+  background: linear-gradient(120deg, var(--qq-teal), var(--qq-purple));
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-position 0.55s ease;
   z-index: 1;
   transform: scaleX(0);
   transform-origin: left;
 }
 
 .liquid-2::before {
-  background: linear-gradient(120deg, #646cff 0%, #4ab2e2 100%) !important;
+  background: linear-gradient(120deg, var(--qq-purple), var(--qq-navy)) !important;
+  background-size: 220% 220%;
+  background-position: 0% 50%;
 }
 
 .liquid:hover::before,
 .liquid-2:hover::before {
   transform: scaleX(1);
+  background-position: 100% 50%;
 }
 
 .liquid-2:hover {
-  color: #000000;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .liquid:hover {
   color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid:hover,
+  .liquid-2:hover {
+    transform: none;
+  }
 }
 
 .span-services {
@@ -1202,233 +1395,148 @@ body.loaded .loader {
 
 
 /* CHALLENGES SECTION */
-/* CHALLENGES SECTION */
 
 .desafios {
-
   padding: 60px 20px;
-
+  /* El banner de IA justo arriba ya trae su propio padding inferior (2rem);
+     sumado a este padding-top completo se sentía como demasiado espacio
+     muerto entre "...OmnivendIA." y "¡Nos encantan los desafíos!". */
+  padding-top: 32px;
   background-color: transparent;
-
   text-align: center;
-
   width: 100%;
-
   max-width: none;
-
 }
 
 .desafios h2,
-
 .desafios-subtitulo {
-
   color: #EAE7E5;
-
+  /* El <h2> trae su margin-top por defecto del navegador encima del
+     padding de la sección — sumados se veían como un salto mayor al real. */
+  margin-top: 0;
 }
 
 .desafios-grid {
-
   display: flex;
-
+  flex-wrap: nowrap;
   overflow-x: auto;
-
   gap: 1.5rem;
+  padding: 0.5rem 0.5rem 2rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
 
-  padding-bottom: 2rem;
+.desafios-grid:active {
+  cursor: grabbing;
+}
 
+.desafios-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .desafio-item {
-
   position: relative;
-
   width: 300px;
-
   aspect-ratio: 1/1;
-
   flex-shrink: 0;
-
   border-radius: 12px;
-
   overflow: hidden;
-
 }
 
 .fluid-canvas {
-
   position: absolute;
-
   top: 0;
-
   left: 0;
-
   width: 100%;
-
   height: 100%;
-
   z-index: 2;
-
 }
 
 .desafio-img {
-
   width: 100%;
-
   height: 100%;
-
   object-fit: cover;
-
   filter: grayscale(100%);
-
   position: absolute;
-
   top: 0;
-
   left: 0;
-
   z-index: 1;
-
 }
 
+/* Gradiente inferior siempre visible — el título es legible sin tapar el efecto */
 .overlay {
-
   position: absolute;
-
   inset: 0;
-
   display: flex;
-
-  align-items: center;
-
+  align-items: flex-end;
   justify-content: center;
-
+  padding-bottom: 1rem;
   color: white;
-
-  background: rgba(0, 0, 0, 0.4);
-
-  opacity: 0;
-
-  transition: opacity 0.3s ease;
-
-  z-index: 3;
-
-  pointer-events: none;
-
-  text-align: center;
-
-}
-
-.desafio-item:hover .overlay {
-
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 55%);
   opacity: 1;
-
+  z-index: 3;
+  pointer-events: none;
+  text-align: center;
 }
 
-
-
-.desafios-grid {
-
-  overflow-x: auto;
-
-  scrollbar-width: none;
-  /* Firefox */
-
-  -ms-overflow-style: none;
-  /* IE 10+ */
-
+.overlay h3 {
+  font-size: 1rem;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
-
-
-.desafios-grid::-webkit-scrollbar {
-
-  display: none;
-  /* Chrome, Safari */
-
+@media (max-width: 768px) {
+  .desafio-item {
+    width: 220px;
+  }
 }
 
-
+@media (max-width: 480px) {
+  .desafio-item {
+    width: 75vw;
+    aspect-ratio: 4/3;
+  }
+}
 
 /* Estilos base para el botón desafíos */
-
 .button-challenges {
-
   display: inline-block;
-
   max-width: 100%;
-
   width: auto;
-
   box-sizing: border-box;
-
   overflow: hidden;
-
   text-overflow: ellipsis;
-
   white-space: nowrap;
-
   font-size: 0.9rem;
-
   padding: 0.5rem 0.8rem;
-
 }
-
-
-
-/* Alineación al centro en móviles */
 
 @media (max-width: 600px) {
-
   .button-challenges {
-
-      margin: 0 auto;
-
-      display: block;
-
-      text-align: center;
-
+    margin: 0 auto;
+    display: block;
+    text-align: center;
   }
-
 }
-
-
-
-/* Alternativa con salto controlado en pantallas muy pequeñas */
 
 @media (max-width: 500px) {
-
   .button-challenges {
-
-      white-space: normal;
-
-      text-align: center;
-
-      font-size: 0.85rem;
-
-      line-height: 1.3;
-
-      padding: 0.6rem 1rem;
-
+    white-space: normal;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    padding: 0.6rem 1rem;
   }
-
-
 
   .button-challenges span {
-
-      display: inline-block;
-
+    display: inline-block;
   }
-
 }
 
-
-
-/* Forzar animación también en estado :active para móviles */
-
 .button-challenges:active .span-wrapper span {
-
   transform: scale(1.7) translateY(0) translateZ(0);
-
 }
 
 

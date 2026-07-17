@@ -63,8 +63,8 @@ For local development, the project uses `db.sqlite3` but settings.py is configur
 - `core/` — the single Django app containing all site logic
   - `models.py` — one model: `Contact` (stores contact form submissions with `status_contact` and `seen_contact` fields for CRM-style tracking)
   - `forms.py` — `FormContact` (ModelForm wrapping `Contact`)
-  - `views.py` — function-based views; `ContactUs` handles AJAX POST + reCAPTCHA validation + email via Gmail SMTP
-  - `urls.py` — routes for index, ContactUs, aboutUs, services, and error pages
+  - `views.py` — function-based views; `contactUs` handles AJAX POST + reCAPTCHA validation + email via Gmail SMTP
+  - `urls.py` — routes for index, contactUs, aboutUs, services, and error pages
   - `admin.py` — `Contact` model is NOT registered in admin (intentional or pending)
 
 ### Templates
@@ -102,7 +102,7 @@ Frontend CDN dependencies: Bootstrap 5.3.6, Bootstrap Icons, Animate.css, AOS, T
 ### Contact Form Flow
 
 1. User submits form → AJAX POST with `X-Requested-With: XMLHttpRequest` header
-2. `ContactUs` view validates `FormContact`, then verifies reCAPTCHA token with Google
+2. `contactUs` view validates `FormContact`, then verifies reCAPTCHA token with Google
 3. On success: saves `Contact` instance to DB, sends email via Gmail SMTP to `RECIPIENT_EMAIL`
 4. Returns JSON `{success: true/false}` — JS handles redirect or error display
 

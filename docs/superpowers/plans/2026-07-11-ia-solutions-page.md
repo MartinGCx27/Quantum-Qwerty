@@ -63,7 +63,7 @@ from django.urls import path
 from . import views
 urlpatterns = [
         path('', views.index, name='index'),
-        path('ContactUs/', views.ContactUs, name='contactus'),
+        path('contactUs/', views.contactUs, name='contactUs'),
         path('aboutUs/', views.aboutUs, name='about'),
         path('services', views.services, name='services'),
         path('error500/', views.error_500, name='error500'),
@@ -78,7 +78,7 @@ from django.urls import path
 from . import views
 urlpatterns = [
         path('', views.index, name='index'),
-        path('ContactUs/', views.ContactUs, name='contactus'),
+        path('contactUs/', views.contactUs, name='contactUs'),
         path('aboutUs/', views.aboutUs, name='about'),
         path('services', views.services, name='services'),
         path('inteligencia-artificial/', views.ia_solutions, name='ia_solutions'),
@@ -151,7 +151,7 @@ Current (`core/Templates/index.html:73-79`):
 
 ```html
           <li class="nav-item d-flex align-items-center">
-            <a href="{% url 'contactus' %}" class="nav-link d-flex align-items-center">
+            <a href="{% url 'contactUs' %}" class="nav-link d-flex align-items-center">
               <img class="nav-icon" src="{% static 'img/contact-icon.png' %}" alt="Contactanos"
                 style="margin-right: 6px;" />
               Contactanos
@@ -163,7 +163,7 @@ Replace with:
 
 ```html
           <li class="nav-item d-flex align-items-center">
-            <a href="{% url 'contactus' %}" class="nav-link d-flex align-items-center">
+            <a href="{% url 'contactUs' %}" class="nav-link d-flex align-items-center">
               <img class="nav-icon" src="{% static 'img/contact-icon.png' %}" alt="Contactanos"
                 style="margin-right: 6px;" />
               Contactanos
@@ -182,7 +182,7 @@ Current (`core/Templates/starter-page.html:80-86`):
 
 ```html
         <li class="nav-item d-flex align-items-center">
-          <a href="{% url 'contactus' %}" class="nav-link d-flex align-items-center">
+          <a href="{% url 'contactUs' %}" class="nav-link d-flex align-items-center">
             <img class="nav-icon" src="{% static 'img/contact-icon.png' %}" alt="Contactanos"
               style="margin-right: 6px;" />
             Contactanos
@@ -194,7 +194,7 @@ Replace with:
 
 ```html
         <li class="nav-item d-flex align-items-center">
-          <a href="{% url 'contactus' %}" class="nav-link d-flex align-items-center">
+          <a href="{% url 'contactUs' %}" class="nav-link d-flex align-items-center">
             <img class="nav-icon" src="{% static 'img/contact-icon.png' %}" alt="Contactanos"
               style="margin-right: 6px;" />
             Contactanos
@@ -1012,7 +1012,7 @@ Create `core/Templates/includes/IA/omnivendia.html`:
 
   <div class="omnivendia-closing" data-aos="fade-up">
     <p>Cada negocio vende distinto — hablemos de qué modelo se ajusta mejor al tuyo.</p>
-    <a href="{% url 'contactus' %}" class="services-hv">
+    <a href="{% url 'contactUs' %}" class="services-hv">
       <button class="services-button liquid">
         <span class="span-services">Hablemos</span>
       </button>
@@ -1245,7 +1245,7 @@ Expected: all tests pass, including `IaSolutionsViewTests` from Task 1.
 Run: `python manage.py runserver`. In a browser, at both desktop and a mobile viewport width (DevTools device toolbar, ~375px):
 
 - `/` (index): the new "Soluciones de Inteligencia Artificial" banner appears below the 6 service cards; the navbar shows the highlighted "Inteligencia Artificial" pill link.
-- `/inteligencia-artificial/`: hero renders with gradient + blobs; all 4 Servicios de IA cards open/close correctly (only one at a time) with the stream-in effect; OmnivendIA section shows features, 3 plans, and the "Hablemos" CTA links to `/ContactUs/`.
+- `/inteligencia-artificial/`: hero renders with gradient + blobs; all 4 Servicios de IA cards open/close correctly (only one at a time) with the stream-in effect; OmnivendIA section shows features, 3 plans, and the "Hablemos" CTA links to `/contactUs/`.
 - `/services`: navbar still shows the highlighted link consistently (this page also extends `starter-page.html`).
 - Toggle "Emulate CSS media feature prefers-reduced-motion: reduce" in DevTools and reload `/inteligencia-artificial/`: accordion still works, no stream-in, no pulsing dot, no hover lift.
 

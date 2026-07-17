@@ -26,7 +26,7 @@ h5 {
   margin: 0;
 }
 
-#ContactUs {
+#contactUs {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
@@ -279,7 +279,7 @@ button.noselect.loading svg {
 }
 
 @media screen and (max-width: 768px) {
-  #ContactUs {
+  #contactUs {
     padding-top: 6rem;
   }
 
@@ -324,7 +324,7 @@ button.noselect.loading svg {
 }
 
 @media screen and (max-width: 480px) {
-  #ContactUs {
+  #contactUs {
     padding-top: 8rem;
   }
 

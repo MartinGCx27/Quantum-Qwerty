@@ -518,17 +518,17 @@ git commit -m "feat: replace Sobre Nosotros page animations with shared motion m
 
 ---
 
-### Task 4: Convert the Contact page (ContactUs.html)
+### Task 4: Convert the Contact page (contactUs.html)
 
 **Files:**
-- Modify: `core/Templates/ContactUs.html`
+- Modify: `core/Templates/contactUs.html`
 
 **Interfaces:**
 - Consumes: `data-reveal="load"` (Task 1).
 
 - [ ] **Step 1: Replace the two static Animate.css classes**
 
-Current (`core/Templates/ContactUs.html:31`):
+Current (`core/Templates/contactUs.html:31`):
 
 ```html
     <div class="info_contact animate__animated animate__fadeInLeft">
@@ -540,7 +540,7 @@ Replace with:
     <div class="info_contact" data-reveal="load">
 ```
 
-Current (`core/Templates/ContactUs.html:69`):
+Current (`core/Templates/contactUs.html:69`):
 
 ```html
     <div class="form_contact animate__animated animate__fadeIn">
@@ -554,7 +554,7 @@ Replace with:
 
 - [ ] **Step 2: Load GSAP + ScrollTrigger + motion.js in the existing js block**
 
-Current (`core/Templates/ContactUs.html:142-146`):
+Current (`core/Templates/contactUs.html:142-146`):
 
 ```html
 {% block js %}
@@ -581,21 +581,21 @@ Replace with:
 
 Run:
 ```bash
-grep -n "animate__" core/Templates/ContactUs.html
-grep -c "data-reveal=\"load\"" core/Templates/ContactUs.html
-grep -n "motion.js" core/Templates/ContactUs.html
+grep -n "animate__" core/Templates/contactUs.html
+grep -c "data-reveal=\"load\"" core/Templates/contactUs.html
+grep -n "motion.js" core/Templates/contactUs.html
 ```
 Expected: first command 0 matches, second command `2`, third command 1 match.
 
 - [ ] **Step 4: Manual browser verification**
 
-Run: `python manage.py runserver`, open `http://localhost:8000/ContactUs/`.
+Run: `python manage.py runserver`, open `http://localhost:8000/contactUs/`.
 Expected: the contact info block and the form both fade + slide in smoothly on load (no Animate.css snap). With `prefers-reduced-motion: reduce` emulated, both are visible immediately. The form still submits and validates normally (this task doesn't touch `form.js`/`Contact-Number.js`).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add core/Templates/ContactUs.html
+git add core/Templates/contactUs.html
 git commit -m "feat: replace Contact page load animations with shared motion module"
 ```
 
@@ -1458,7 +1458,7 @@ Run: `python manage.py runserver`. In a browser, at both desktop and a mobile vi
 
 - `/` (index): "Sobre nosotros" section fades/slides in as a group on scroll; navbar/banner from the prior IA-solutions-page plan still work.
 - `/aboutUs/`: hero fades in on load; foundation block and "¿Listo para comenzar?" block fade in as scroll-triggered groups.
-- `/ContactUs/`: both halves fade in on load; form still submits correctly.
+- `/contactUs/`: both halves fade in on load; form still submits correctly.
 - `/services`: all 7 tabs work, including the new highlighted "Inteligencia Artificial" one; existing 6 tabs' liquid/gradient look is unchanged.
 - `/inteligencia-artificial/`: hero headline streams in with parallax blobs; Servicios de IA cards show magnetic hover and open with the new easing; OmnivendIA pins and reveals its 6 features on scroll, then releases.
 - Toggle "Emulate CSS media feature prefers-reduced-motion: reduce" in DevTools and reload each page above: no animations play, everything is immediately visible and fully functional (forms submit, tabs switch, `<details>` accordion opens/closes).

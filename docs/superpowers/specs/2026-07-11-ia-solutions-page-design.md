@@ -54,7 +54,7 @@ Secciones, en orden:
 1. **Hero** — tesis de la página ("Inteligencia Artificial aplicada a tu negocio" o similar). Reutiliza `--qq-gradient-bg` + blobs difuminados (mismo tratamiento que el hero del home, Task 3 de la Fase 1), para que la página se sienta parte del mismo sitio desde el primer scroll.
 2. **Servicios de IA** — grid 2×2 (desktop) de las 4 cards híbridas expandibles.
 3. **OmnivendIA** — sección de producto destacado: intro (pitch), grid de features (con íconos), 3 tarjetas de modelo de negocio, párrafo de cierre + CTA.
-4. **CTA final** — enlace a `ContactUs`, consistente con el resto del sitio.
+4. **CTA final** — enlace a `contactUs`, consistente con el resto del sitio.
 
 ### 2.1 Navegación
 
