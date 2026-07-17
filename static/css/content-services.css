@@ -3,7 +3,15 @@
 .section.content-services {
   background: var(--qq-gradient-bg) !important;
   background-image: none !important;
-  padding: 64px 0 40px 0;
+  /* El padding inferior extra (antes vivía como margin-top en .footer,
+     compartido por todo el sitio) da espacio a las burbujas del footer
+     (suben hasta 10rem por encima de su borde) para que no se encimen con
+     el texto "Ver todo sobre IA →". Puesto aquí en vez de en .footer:
+     esta sección tiene su propio fondo (el mismo gradiente de marca), así
+     que el espacio extra se funde con él en vez de dejar ver un bloque de
+     otro color detrás — como pasaba en páginas donde justo antes del
+     footer hay una sección de color sólido distinto (ej. .connectWithUs). */
+  padding: 64px 0 180px 0;
   position: relative;
   z-index: 2;
   overflow: hidden;
@@ -372,6 +380,19 @@
     word-break: break-word !important;
     box-sizing: border-box;
   }
+
+  /* El tab de IA es el 7mo (impar) en un grid de 2 columnas: sin esto queda
+     solo en la última fila, pegado a la columna izquierda en vez de
+     centrado. Se le da toda la fila y se deja como pill de ancho natural
+     centrado, igual que su tratamiento en el navbar. */
+  .services-tabs .nav-tabs .nav-item:last-child {
+    grid-column: 1 / -1;
+    width: auto !important;
+    justify-self: center;
+  }
+  .services-tabs .nav-tabs .nav-item:last-child .nav-link {
+    width: auto !important;
+  }
 }
 
 
@@ -385,4 +406,64 @@
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(24px);}
   100% { opacity: 1; transform: translateY(0);}
+}
+
+/* ---- Tab destacado de Inteligencia Artificial ---- */
+.nav-tabs .nav-link.ia-tab-highlight {
+  background: linear-gradient(90deg, var(--qq-purple) 20%, var(--ia-signal) 160%) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 0 2px rgba(var(--ia-signal-rgb), 0.35), 0 4px 16px rgba(var(--ia-signal-rgb), 0.35);
+}
+
+.nav-tabs .nav-link.ia-tab-highlight:hover {
+  background: linear-gradient(90deg, var(--qq-purple) 20%, var(--ia-signal) 160%) !important;
+  color: #EAE7E5 !important;
+  box-shadow: 0 0 0 2px rgba(var(--ia-signal-rgb), 0.5), 0 6px 20px rgba(var(--ia-signal-rgb), 0.45) !important;
+}
+
+.nav-tabs .nav-link.ia-tab-highlight.active {
+  background: linear-gradient(90deg, var(--ia-signal), var(--qq-purple)) !important;
+  color: #EAE7E5 !important;
+  border: 2px solid var(--ia-signal) !important;
+  box-shadow: 0 0 0 3px rgba(var(--ia-signal-rgb), 0.35), 0 6px 24px rgba(var(--ia-signal-rgb), 0.5) !important;
+}
+
+.ia-tab-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #EAE7E5;
+  animation: iaTabPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes iaTabPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(var(--ia-signal-rgb), 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(var(--ia-signal-rgb), 0);
+  }
+}
+
+.ia-tab-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.ia-tab-cta-link {
+  color: var(--ia-signal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ia-tab-cta-link:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-tab-pulse-dot {
+    animation: none;
+  }
 }

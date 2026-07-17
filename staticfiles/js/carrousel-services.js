@@ -15,6 +15,35 @@ function prevQuestion(tabId) {
   items[prevIndex].classList.add('active');
 }
 
+// Cada tab tiene una cantidad de texto distinta, así que su alto natural
+// varía — al cambiar de un tab más alto a uno más corto, el documento se
+// achica de golpe, y si el usuario ya había hecho scroll más allá de lo
+// que el nuevo tab (más corto) permite, el navegador recorta la posición
+// de scroll automáticamente: eso se sentía como "la página salta hacia
+// arriba" al hacer click en un tab. Reservando de antemano el alto del
+// tab más alto como min-height del contenedor, el documento nunca se
+// achica al cambiar de tab, así que no hay nada que el navegador necesite
+// corregir.
+function equalizeTabHeights() {
+  var container = document.getElementById('serviceTabsContent');
+  if (!container) return;
+
+  container.style.minHeight = '';
+  var panes = container.querySelectorAll(':scope > .tab-pane');
+  var maxHeight = 0;
+
+  panes.forEach(function (pane) {
+    var prevCssText = pane.style.cssText;
+    pane.style.cssText = 'display:block !important; position:absolute; visibility:hidden; width:' + container.clientWidth + 'px;';
+    maxHeight = Math.max(maxHeight, pane.scrollHeight);
+    pane.style.cssText = prevCssText;
+  });
+
+  container.style.minHeight = maxHeight + 'px';
+}
+window.addEventListener('load', equalizeTabHeights);
+window.addEventListener('resize', equalizeTabHeights);
+
 function toggleCarouselOnMobile() {
   const isMobile = window.innerWidth <= 600;
   document.querySelectorAll('.services-temp').forEach(function(tabPane) {

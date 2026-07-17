@@ -1,0 +1,24 @@
+{% load static %}
+<section id="servicios-ia" class="section ia-services">
+  <h2 data-aos="fade-up">Servicios de Inteligencia Artificial</h2>
+  <div class="ia-cards-grid">
+    {% for servicio in ia_services %}
+    <details class="ia-card">
+      <summary class="ia-card-toggle">
+        <i class="bi {{ servicio.icon }} ia-card-topic-icon" aria-hidden="true"></i>
+        <span class="ia-card-title">{{ servicio.title }}</span>
+        <span class="ia-card-summary">{{ servicio.summary }}</span>
+        <span class="ia-card-icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="ia-card-detail-inner">
+        <h3>¿Qué hacemos?</h3>
+        <p data-stream>{{ servicio.que_hacemos }}</p>
+        <h3>¿Cómo lo hacemos?</h3>
+        <p data-stream>{{ servicio.como_lo_hacemos }}</p>
+        <h3>Beneficios</h3>
+        <p data-stream>{{ servicio.beneficios }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

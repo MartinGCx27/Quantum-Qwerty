@@ -20,12 +20,12 @@
 </section>
 
 <section id="ourFoundation" class="ourFoundation parent">
-    
+
     <div class="philosophy animate__animated animate__fadeInUp">
         <h2>Nuestra Filosofia</h2>
         <p>En Quantum Qwerty no solo somos desarrolladores apasionados, somos un equipo multidisciplinario que abarca desde el diseño gráfico, la animación, hasta la administración de servidores y el posicionamiento web sin dejar a un lado la producción de medios audiovisuales.</p>
     </div>
-    
+
     <div class="mision-vision-wrapper">
         <div class="card mision animate__animated animate__slideInLeft">
             <h2>
@@ -56,7 +56,7 @@
             </p>
         </div>
     </div>
-    
+
     <div class="values">
         <div class="valuesHead">
             <h2>Nuestros Valores</h2>
@@ -109,53 +109,53 @@
     </div> 
 </section>
 
-<section id="workEnvironment" class="workEnvironment">
-    <h2>Nuestro método de trabajo</h2>
-    <p>
-        Explora cómo nuestros valores cobran vida en cada proyecto, 
+<section id="workEnvironment" class="workEnvironment" data-reveal-group>
+    <h2 data-reveal-child>Nuestro método de trabajo</h2>
+    <p data-reveal-child>
+        Explora cómo nuestros valores cobran vida en cada proyecto,
         reflejando el compromiso y la metodología que nos definen
     </p>
-    <figure class="snip0019 discovery">
+    <figure class="snip0019 discovery" data-reveal-child>
         <img src="{% static 'img/exploring2.png' %}" alt="teamwork discuss"/>
         <figcaption>
             <div><h3>Descubrimiento <span> y</span> planeación</h3></div>
             <div><p>Entendemos tu negocio, definimos necesidades, objetivos y la ruta del proyecto.</p></div>
-        </figcaption>			
+        </figcaption>
     </figure>
-    <figure class="snip0019">
+    <figure class="snip0019" data-reveal-child>
         <img src="{% static 'img/uiux.png' %}" alt="UX UI image"/>
         <figcaption>
             <div><h3>Diseño  <span>UX/UI</span></h3></div>
             <div><p>Convertimos ideas en interfaces modernas y usables siempre centrados en el usuario.</p></div>
-        </figcaption>			
+        </figcaption>
     </figure>
-    <figure class="snip0019 development">
+    <figure class="snip0019 development" data-reveal-child>
         <img src="{% static 'img/methodWork3.jpg' %}" alt="young men coding"/>
-        <figcaption>    
+        <figcaption>
             <div><h3>Desarrollo <span>Ágil </span> con Django<span></span> </h3></div>
             <div><p>Avanzamos en sprints cortos con entregas constantes apegadas a su retroalimentación.</p></div>
-        </figcaption>			
+        </figcaption>
     </figure>
-    <figure class="snip0019 security">
+    <figure class="snip0019 security" data-reveal-child>
         <img src="{% static 'img/security2.png' %}" alt="security image"/>
         <figcaption>
             <div><h3>Calidad  <span>y </span>Seguridad</h3></div>
             <div><p>Pruebas automatizadas y protección contra vulnerabilidades desde el inicio del desarrollo.</p></div>
-        </figcaption>			
+        </figcaption>
     </figure>
-    <figure class="snip0019 deploy">
+    <figure class="snip0019 deploy" data-reveal-child>
         <img src="{% static 'img/deploy.png' %}" alt="deploy image"/>
         <figcaption>
             <div><h3>Entrega  <span>y</span> Despliegue</h3></div>
             <div><p>Integración continua y despliegues seguros para garantizar estabilidad y rapidez.</p></div>
-        </figcaption>			
+        </figcaption>
     </figure>
-    <figure class="snip0019 scalability">
+    <figure class="snip0019 scalability" data-reveal-child>
         <img src="{% static 'img/scalability.png' %}" alt="scalability image"/>
         <figcaption>
             <div><h3>Mantenimiento  <span>y</span> Escalabilidad</h3></div>
             <div><p>Acompañamos tu crecimiento con soporte y optimizaciones continuas para ayudarte a escalar.</p></div>
-        </figcaption>			
+        </figcaption>
     </figure>
 </section>
 
@@ -163,21 +163,29 @@
     <div class="connectHead">
         <h2 class="blink-soft">¿Listo para comenzar?</h2>
         <p>
-            Conectemos y demos forma a tu visión digital con soluciones inteligentes y a la medida. 
+            Conectemos y demos forma a tu visión digital con soluciones inteligentes y a la medida.
             En Quantum Qwerty estamos listos para escucharte y crear algo excepcional contigo.
         </p>
-        <a href="{% url 'contactus' %}" class="contactUs-button">
-            <span> 
+        <a href="{% url 'contactUs' %}" class="contactUs-button">
+            <span>
                 Contactanos
             </span>
         </a>
     </div>
-</section> 
+</section>
 
 <script type="module">
     import { animationsScroll } from "{% static 'js/qq-functions.js' %}";
-    
-    animationsScroll.activate('#ourFoundation', 
+
+    // El target antes era '#ourFoundation' completo (Filosofía + Misión/Visión
+    // + Valores) — al ser tan alto, ya superaba el 40% visible desde que carga
+    // la página, mucho antes de que "Nuestros Valores" (al final de esa
+    // sección) entrara realmente en pantalla. Eso disparaba la animación
+    // "invisible" la primera vez, y solo se veía si el observer volvía a
+    // disparar en una posición de scroll distinta (bajar, subir, bajar de
+    // nuevo). Apuntando directo a '.values' (el contenedor real de esta
+    // animación) el 40% se mide sobre el tamaño correcto.
+    animationsScroll.activate('.values',
     {
         '.valuesHead': 'slideInDown',
         '.values-grid': 'pulse',
@@ -188,8 +196,8 @@
 
 <script type="module">
     import { animationsScroll } from "{% static 'js/qq-functions.js' %}";
-    
-    animationsScroll.activate('#connectWithUs', 
+
+    animationsScroll.activate('#connectWithUs',
     {
         '.connectHead': 'heartBeat',
     },
@@ -202,6 +210,14 @@
 {% block footer %}
 {{ block.super }}
 {% endblock %}
+
+{% block js %}
+{{ block.super }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="{% static 'js/motion.js' %}"></script>
+{% endblock %}
+
 {% block js-update-icons %}
 <script  type="module" src="{% static 'js/update-icons-scroll-about.js' %}"></script>
 {% endblock %}

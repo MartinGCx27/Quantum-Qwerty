@@ -30,12 +30,12 @@ def index(request):
         {'src': 'img/wordpress.png', 'class': 'wordpress'}
     ]
     desafios = [
-        {'titulo': 'Visión por computadora', 'icono_url': static('img/exploring2.png')},
-        {'titulo': 'Educación',              'icono_url': static('img/methodWork1.jpg')},
-        {'titulo': 'Web shops',              'icono_url': static('img/web-c.jpg')},
-        {'titulo': 'Landing pages',          'icono_url': static('img/brand-services.jpg')},
-        {'titulo': 'Dashboards',             'icono_url': static('img/data-services.jpg')},
-        {'titulo': 'Apps',                   'icono_url': static('img/methodWork3.jpg')},
+        {'titulo': 'Visión por computadora', 'icono_url': static('img/computer_vision.png')},
+        {'titulo': 'Educación',              'icono_url': static('img/elearning.png')},
+        {'titulo': 'Web shops',              'icono_url': static('img/web_shops.png')},
+        {'titulo': 'Landing pages',          'icono_url': static('img/landing1.png')},
+        {'titulo': 'Dashboards',             'icono_url': static('img/dashboard.png')},
+        {'titulo': 'Apps',                   'icono_url': static('img/apps.png')},
     ]
     
     # pdb.set_trace()
@@ -43,7 +43,7 @@ def index(request):
 
 
     
-def ContactUs(request):
+def contactUs(request):
     # Verificamos si la petición es POST y además viene por AJAX (usando cabecera x-requested-with) -LGS
     # EVITA LA RECARGA DEL SUBMIT-LGS
     if request.method == 'POST' and request.headers.get('x-requested-with') == 'XMLHttpRequest':
@@ -136,7 +136,7 @@ def ContactUs(request):
     # Si NO es POST o no es AJAX, simplemente mostramos el formulario vacío -LGS
     form = FormContact()
     # pdb.set_trace()
-    return render(request, 'ContactUs.html', {
+    return render(request, 'contactUs.html', {
          'form': form,
          'RECAPTCHA_SITE_KEY': settings.RECAPTCHA_SITE_KEY 
         })
@@ -148,6 +148,43 @@ def aboutUs(request):
 
 def services(request):
     return render(request, 'services.html')
+
+def ia_solutions(request):
+    ia_services = [
+        {
+            'title': 'Automatizaciones con n8n',
+            'icon': 'bi-diagram-3',
+            'summary': 'Conectamos tus herramientas y automatizamos procesos repetitivos sin que nadie tenga que hacerlo a mano.',
+            'que_hacemos': 'Diseñamos flujos de automatización con n8n que conectan tus aplicaciones, formularios, bases de datos y APIs, eliminando tareas manuales repetitivas.',
+            'como_lo_hacemos': 'Mapeamos tus procesos actuales, identificamos los pasos automatizables y construimos flujos visuales que se ejecutan solos ante cada evento, sin depender de que alguien lo recuerde hacer.',
+            'beneficios': 'Menos errores humanos, respuestas instantáneas y equipos que dedican su tiempo a decisiones, no a copiar y pegar información entre sistemas.',
+        },
+        {
+            'title': 'Chatbots Inteligentes',
+            'icon': 'bi-chat-dots',
+            'summary': 'Bots que atienden, responden y venden por ti, las 24 horas, en el canal donde esté tu cliente.',
+            'que_hacemos': 'Creamos chatbots con IA que atienden consultas, califican clientes potenciales y acompañan el proceso de venta en WhatsApp, redes sociales y tu sitio web.',
+            'como_lo_hacemos': 'Entrenamos al bot con la información real de tu negocio y definimos en qué momento debe escalar la conversación a una persona, para que nunca se sienta robótico cuando importa.',
+            'beneficios': 'Atención inmediata a cualquier hora, más conversaciones atendidas al mismo tiempo, y un equipo humano que solo interviene donde realmente aporta valor.',
+        },
+        {
+            'title': 'Generación de Contenido con IA',
+            'icon': 'bi-magic',
+            'summary': 'Contenido para redes sociales creado y programado con IA, sin que tengas que sentarte a producirlo cada semana.',
+            'que_hacemos': 'Generamos publicaciones, copys y piezas visuales para tus redes sociales con IA, y automatizamos su publicación según el calendario que definamos juntos.',
+            'como_lo_hacemos': 'Partimos de tu identidad de marca y tono de comunicación, generamos variaciones de contenido y las programamos directamente en tus plataformas, sin depender de que alguien lo suba manualmente cada vez.',
+            'beneficios': 'Presencia constante en redes sin contratar un equipo de contenido completo, y más tiempo para enfocarte en atender lo que ese contenido genera: mensajes y ventas.',
+        },
+        {
+            'title': 'IA Generativa (ComfyUI)',
+            'icon': 'bi-palette',
+            'summary': 'Imágenes y piezas visuales generadas con IA, adaptadas a tu marca, sin depender de un banco de imágenes genérico.',
+            'que_hacemos': 'Usamos ComfyUI para generar imágenes y piezas gráficas personalizadas, desde material publicitario hasta variaciones de producto, entrenadas para respetar tu identidad visual.',
+            'como_lo_hacemos': 'Construimos flujos de generación específicos para tu marca, controlando estilo, composición y consistencia entre piezas, en vez de depender de resultados genéricos de una IA pública.',
+            'beneficios': 'Contenido visual a la medida, más rápido y a menor costo que una producción tradicional, sin perder consistencia de marca.',
+        },
+    ]
+    return render(request, 'ia-solutions.html', {'ia_services': ia_services})
 
 def handling_500(request):
     return render(request, 'error-500.html')

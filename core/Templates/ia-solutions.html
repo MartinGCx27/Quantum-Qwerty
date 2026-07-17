@@ -1,0 +1,14 @@
+{% extends 'starter-page.html' %}
+{% load static %}
+{% block title %}Inteligencia Artificial{% endblock %}
+
+{% block content %}
+<link href="{% static 'css/ia-solutions.css' %}" rel="stylesheet">
+<div class="ia-page-ambient" aria-hidden="true"></div>
+{% include 'includes/IA/hero.html' %}
+{% include 'includes/IA/services-ia.html' %}
+{% include 'includes/IA/omnivendia.html' %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="{% static 'js/ia-solutions.js' %}"></script>
+{% endblock %}

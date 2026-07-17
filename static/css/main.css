@@ -135,8 +135,54 @@ body {
   transform: scale(1.1);
 }
 
-.navIcons {
-  filter: invert(1);
+.ia-nav-highlight {
+  /* !important necesario en font-weight/padding: bootstrap.min.css carga
+     DESPUÉS de main.css y su propia regla .nav-link (misma especificidad,
+     1 clase) también las declara — por cascada, gana la de bootstrap si no
+     forzamos aquí. background no necesita !important: ya es transparente
+     por defecto en bootstrap, sin degradado, como se pidió. */
+  color: var(--qq-neutral) !important;
+  padding: 0.4rem 1rem !important;
+  border-radius: 999px;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: iaNavPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes iaNavPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(118, 215, 217, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(118, 215, 217, 0);
+  }
+}
+
+@keyframes iaNavPulseHover {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(118, 215, 217, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(118, 215, 217, 0);
+  }
+}
+
+.ia-nav-highlight:hover {
+  transform: translateY(-2px);
+  color: var(--qq-neutral) !important;
+  animation: iaNavPulseHover 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-nav-highlight {
+    animation: none;
+  }
+}
+
+.ia-nav-highlight::before {
+  display: none;
 }
 
 /* -------- ESTILOS PRINCIPALES -------- */
@@ -398,6 +444,10 @@ body {
 
 
 .custom-navbar {
+  /* Estado inicial (arriba, sin scroll): glass oscuro de siempre — el logo
+     rosa/gradiente es el que se usa aquí, pensado para contrastar sobre
+     este tono oscuro (ver NavbarManager.initScrollColors en qq-functions.js,
+     que hace el swap de logo real). */
   background-color: rgba(var(--qq-dark-accent-rgb), 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -415,8 +465,40 @@ body {
 }
 
 .custom-navbar.scrolled {
+  /* Estado invertido tras el scroll: mismo glass, pero con un lavado claro
+     encima — aquí es donde el logo azul/morado (primario) entra, porque
+     necesita un fondo más claro para que "Qwerty" (en navy) no se pierda. */
+  background-image: linear-gradient(rgba(234, 231, 229, 0.35), rgba(234, 231, 229, 0.35));
   background-color: rgba(var(--qq-dark-accent-rgb), 0.75);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Centra el menú de verdad: logo y redes tienen anchos distintos, así que
+   mx-auto por sí solo centraba el <ul> dentro del espacio sobrante y quedaba
+   corrido a la derecha. El grid de 3 columnas (1fr auto 1fr) todavía dependía
+   del contenido de logo/redes para repartir el espacio libre, así que en
+   pantallas más angostas (o cuando el nav crece, p.ej. el pill de IA) se
+   seguía notando el corrimiento. Centrado absoluto respecto a toda la barra:
+   así el nav queda centrado sin importar cuánto midan logo o redes. -LGS */
+@media (min-width: 62rem) {
+  .custom-navbar .container-fluid {
+    position: relative;
+  }
+
+  .custom-navbar .container-fluid > .col-6.col-md-3 {
+    width: auto;
+  }
+
+  .custom-navbar #navbarNavDropdown {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .custom-navbar .container-fluid > .d-none.d-lg-flex {
+    margin-left: auto;
+  }
 }
 
 #scrollToTopBtn {
@@ -587,6 +669,11 @@ body {
 
   --qq-gradient-bg: linear-gradient(135deg, var(--qq-navy-dark) 0%, var(--qq-purple-dark) 55%, var(--qq-purple-deep) 100%);
   --qq-gradient-cta: linear-gradient(90deg, var(--qq-pink), var(--qq-teal));
+
+  /* Único acento fuera de paleta, aprobado con moderación para la página de IA:
+     usado solo para el cursor del efecto "stream-in" y el punto pulsante de OmnivendIA. */
+  --ia-signal: #F72585;
+  --ia-signal-rgb: 247, 37, 133;
 }
 
 /* Estilo principal del enlace que funciona como botón */
@@ -801,9 +888,9 @@ img.wordpress {
 /* --- TERMINA SLIDER ---LGS */
 /* --- Sección de servicios -Memix */
 .services {
-  margin-bottom: 4.135rem !important;
+  margin-bottom: 0 !important;
   margin-top: 0.9rem !important;
-  
+
 }
 .services-text{
   text-align: center;
@@ -1050,6 +1137,48 @@ body.loaded .loader {
   color: #000000 !important;
 }
 
+.ia-home-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--qq-gradient-bg);
+  border: 2px solid var(--qq-teal);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem auto 0;
+  max-width: 1100px;
+}
+
+.ia-home-banner-text h3 {
+  color: var(--qq-teal);
+  margin-bottom: 0.5rem;
+}
+
+.ia-home-banner-text p {
+  margin: 0;
+  max-width: 560px;
+}
+
+@media (max-width: 576px) {
+  .ia-home-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ia-home-banner .services-button {
+    background: var(--qq-gradient-cta);
+    color: #ffffff;
+    border: none;
+    padding: 0.4rem 1.2rem;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 2px 2px 8px #00000050;
+    font-size: 0.9rem;
+  }
+}
+
 .card-services::before,
 .card-services::after,
 .card-services-2::before,
@@ -1107,12 +1236,12 @@ body.loaded .loader {
   padding: 1.5rem 3rem;
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--qq-purple-dark);
+  color: var(--qq-teal);
   border: 2px solid var(--qq-navy) !important;
   border-radius: 13px;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.4s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   min-width: 200px;
   display: inline-block;
   margin: 15px;
@@ -1120,15 +1249,22 @@ body.loaded .loader {
   background: transparent !important
 }
 
+.services-button:hover,
+.services-button-2:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
 .services-button-2 {
   border: 2px solid var(--qq-purple) !important;
+  color: var(--qq-purple-dark);
 }
 
 .liquid,
 .liquid-2 {
   position: relative;
   overflow: hidden;
-  transition: color 0.4s ease;
+  transition: color 0.3s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .liquid::before,
@@ -1139,29 +1275,43 @@ body.loaded .loader {
   left: 0;
   width: 100%;
   height: 100%;
-  background: var(--qq-gradient-bg);
-  
-  transition: transform 0.5s ease;
+  background: linear-gradient(120deg, var(--qq-teal), var(--qq-purple));
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-position 0.55s ease;
   z-index: 1;
   transform: scaleX(0);
   transform-origin: left;
 }
 
 .liquid-2::before {
-  background: var(--qq-gradient-cta) !important;
+  background: linear-gradient(120deg, var(--qq-purple), var(--qq-navy)) !important;
+  background-size: 220% 220%;
+  background-position: 0% 50%;
 }
 
 .liquid:hover::before,
 .liquid-2:hover::before {
   transform: scaleX(1);
+  background-position: 100% 50%;
 }
 
 .liquid-2:hover {
-  color: #000000;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .liquid:hover {
   color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid:hover,
+  .liquid-2:hover {
+    transform: none;
+  }
 }
 
 .span-services {
@@ -1248,6 +1398,10 @@ body.loaded .loader {
 
 .desafios {
   padding: 60px 20px;
+  /* El banner de IA justo arriba ya trae su propio padding inferior (2rem);
+     sumado a este padding-top completo se sentía como demasiado espacio
+     muerto entre "...OmnivendIA." y "¡Nos encantan los desafíos!". */
+  padding-top: 32px;
   background-color: transparent;
   text-align: center;
   width: 100%;
@@ -1257,6 +1411,9 @@ body.loaded .loader {
 .desafios h2,
 .desafios-subtitulo {
   color: #EAE7E5;
+  /* El <h2> trae su margin-top por defecto del navegador encima del
+     padding de la sección — sumados se veían como un salto mayor al real. */
+  margin-top: 0;
 }
 
 .desafios-grid {

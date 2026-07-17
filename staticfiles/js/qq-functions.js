@@ -75,11 +75,11 @@ export class animationsScroll {
 }
 
 export class NavbarManager {
-  
+
   static initScrollColors(offset) {
     const navbar = document.getElementById("menu");
     const icons = document.getElementsByClassName('navIcons');
-    const logos = document.querySelectorAll('.navbar-logo, .nav-responsive-logo'); 
+    const logos = document.querySelectorAll('.navbar-logo, .nav-responsive-logo');
     const responsiveLogo = document.querySelector('.nav-responsive-logo');
 
     function updateNavbarIL() {
@@ -92,22 +92,30 @@ export class NavbarManager {
             }
         }
 
+        // El logo mobile (nav-responsive-logo) es más chico y solo se ve en
+        // pantallas angostas — sobre esas pantallas el fondo detrás del
+        // navbar suele ser el opuesto del desktop en este mismo punto de
+        // scroll, así que los íconos sociales invierten su lógica ahí.
         const isResponsive = responsiveLogo && window.getComputedStyle(responsiveLogo).display !== 'none';
         const iconsUseDark = isResponsive ? !isScrolled : isScrolled;
-        
+
         for (let i = 0; i < icons.length; i++) {
-            icons[i].style.filter = iconsUseDark ? 'invert(0)' : 'invert(1)'; 
+            icons[i].style.filter = iconsUseDark ? 'invert(0)' : 'invert(1)';
         }
-        
+
+        // Arriba (sin scroll): logo rosa, pensado para el glass oscuro de
+        // siempre. Tras el scroll (navbar con el lavado claro encima):
+        // logo azul/morado primario, que necesita ese fondo más claro para
+        // que "Qwerty" (en navy) no se pierda contra el fondo.
         const logoUseNormal = isScrolled;
 
-        logos.forEach(function(logoElement) {
+        logos.forEach(function (logoElement) {
             logoElement.src = logoUseNormal
-            ? logoElement.dataset.srcNormal
-            : logoElement.dataset.srcRosa;
+                ? logoElement.dataset.srcNormal
+                : logoElement.dataset.srcRosa;
         });
     }
-    
+
     updateNavbarIL();
     window.addEventListener('scroll', updateNavbarIL);
   }
