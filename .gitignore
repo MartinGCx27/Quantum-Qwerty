@@ -185,6 +185,11 @@ staticfiles/
 docs/superpowers/
 docs/saas-context/
 
+# Portable team-conventions reference: written from this project but
+# meant to be handed as context to future, unrelated projects — not
+# this repo's own docs
+CONVENCIONES.md
+
 # Runtime/tool artifacts unrelated to development
 nohup.out
 graphify-out/
